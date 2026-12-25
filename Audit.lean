@@ -1,0 +1,79 @@
+import Plane
+
+#print axioms Plane.Evolution.ls_iff
+#print axioms Plane.Evolution.las_iff
+#print axioms Plane.Evolution.gas_iff
+#print axioms Plane.ls_upper
+#print axioms Plane.las_upper
+#print axioms Plane.gas_upper
+#print axioms Plane.Index.total_complete
+#print axioms Plane.Index.cofinite_complete
+#print axioms Plane.Index.coinfinite_complete
+#print axioms Plane.Index.both_complete
+#print axioms Plane.bandScore
+#print axioms Plane.Escape.escape_theorem
+#print axioms Plane.Escape.fixed_exists
+#print axioms Plane.Escape.Fixed.designated_complete
+#print axioms Plane.Escape.Fixed.ray_hard
+#print axioms Plane.Escape.Fixed.recover_frontier
+#print axioms Plane.Evolution.Inverted.of_field
+#print axioms Plane.Evolution.Inverted.equivalences
+#print axioms Plane.Evolution.invField_lipschitz
+#print axioms Plane.Gevrey.inverted_pole
+#print axioms Plane.Interpolation.fixed_program
+#print axioms Plane.Interpolation.profile_program
+#print axioms Plane.Interpolation.one_circle_program
+#print axioms Plane.Interpolation.complete_circle
+#print axioms Plane.Interpolation.Instance.circle
+#print axioms Plane.Interpolation.complete_smooth
+#print axioms Plane.Punctured.extension_smooth
+#print axioms Plane.Punctured.smooth_family
+#print axioms Plane.Return.Cutoff.plus_complete
+#print axioms Plane.Return.Cutoff.minus_complete
+#print axioms Plane.Evolution.Reverses.homoclinic_of_local_attraction
+#print axioms Plane.Evolution.Reverses.ls_iff_no_outgoing
+#print axioms Plane.Return.Sector.leaf_sign
+#print axioms Plane.Return.Indicial.Graph.implicit_identity
+#print axioms Plane.Return.Indicial.Graph.analytic_test
+#print axioms Plane.Return.Germ.ls_iff
+#print axioms Plane.Return.Germ.las_iff
+#print axioms Plane.Return.Predictor.bounded_predictions
+#print axioms Plane.Return.Rotation.enumerable_signs
+#print axioms Plane.Taylor.las_complete
+#print axioms Plane.Taylor.ls_complete
+#print axioms Plane.Taylor.las_undecidable
+#print axioms Plane.Taylor.ls_undecidable
+#print axioms Plane.Taylor.tail
+#print axioms Plane.Horizontal.last_sign
+#print axioms Plane.Horizontal.coeff_pr
+#print axioms Plane.Horizontal.coeff_spec
+#print axioms Plane.Horizontal.absolute_tail
+#print axioms Plane.Horizontal.outcome
+#print axioms Plane.Evolution.PolynomialChart.binary_charts
+#print axioms Plane.Evolution.Reverses.two_poles
+#print axioms Plane.Evolution.Reverses.polynomial_orientation
+#print axioms Plane.Evolution.Reverses.period_annulus_finite
+#print axioms Plane.Orientation.Data.promised
+#print axioms Plane.Orientation.Data.gas_from_cycle
+#print axioms Plane.Orientation.Data.cycle_from_gas
+#print axioms Plane.Orientation.Data.negative
+#print axioms Plane.Return.Global.brackets_iff
+#print axioms Plane.Return.angular_upper
+
+/- Cover private lemmas and auxiliaries as well as the named results. -/
+open Lean in
+set_option maxHeartbeats 0 in
+run_cmd do
+  let env ← getEnv
+  let mut modules : Nat := 0
+  let mut declarations : Nat := 0
+  for mod in env.header.moduleNames, data in env.header.moduleData do
+    unless (`Plane).isPrefixOf mod || (`Scalar).isPrefixOf mod || (`Rates).isPrefixOf mod do continue
+    modules := modules + 1
+    for name in data.constNames do
+      let deps ← collectAxioms name
+      for dep in deps do
+        unless #[`propext, `Classical.choice, `Quot.sound].contains dep do
+          throwError "Unexpected axiom {dep} in {name} from {mod}"
+      declarations := declarations + 1
+  logInfo m!"Checked {declarations} declarations in {modules} local modules"
