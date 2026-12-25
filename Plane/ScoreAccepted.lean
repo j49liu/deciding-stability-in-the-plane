@@ -102,11 +102,10 @@ theorem crossing_impossible (hn : 1 ≤ n)
       (p.escape_wide h hx t (hs.1.trans ht.1))
   linarith [pi_gt_three,show 0 ≤ (x s^2)⁻¹ by positivity]
 
-theorem accepted_converge (hn : 1 ≤ n) (hu : U e n) (hs : Strip n (x 0) (y 0)) :
+theorem accepted_band (hn : 1 ≤ n) (hu : U e n) (h₀ : |abs (y 0) - π*n| ≤ 1/64) :
     Tendsto x atTop (𝓝 0) ∧ Tendsto y atTop (𝓝 0) := by
   rcases p.dichotomy h with hc|⟨m,_,hm,hx,hy,hle⟩
   · exact hc
-  have h₀ := hs.in_band hn
   rw [abs_le] at h₀
   have hlt : m < n := by
     by_contra! hge
@@ -119,6 +118,10 @@ theorem accepted_converge (hn : 1 ≤ n) (hu : U e n) (hs : Strip n (x 0) (y 0))
   obtain ⟨T,hT,hT'⟩ := ((eventually_ge_atTop (0:ℝ)).and
     (hy.eventually (Iio_mem_nhds hgap))).exists
   exact (p.crossing_impossible h hn hx (by linarith) hT (le_of_lt hT')).elim
+
+theorem accepted_converge (hn : 1 ≤ n) (hu : U e n) (hs : Strip n (x 0) (y 0)) :
+    Tendsto x atTop (𝓝 0) ∧ Tendsto y atTop (𝓝 0) :=
+  p.accepted_band h hn hu (hs.in_band hn)
 
 end Path
 end Plane.Escape
