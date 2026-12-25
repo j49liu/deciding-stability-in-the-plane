@@ -142,6 +142,53 @@ import Plane
 #print axioms Plane.Return.Focus.common_jet
 #print axioms Plane.Return.Focus.reduction
 
+#print axioms Plane.Spiral.upper
+#print axioms Plane.Spiral.section_exists
+#print axioms Plane.Isolates.isolation_upper
+#print axioms Plane.Isolates.OracleExample.counterexample
+#print axioms Plane.Euler.Net.Series.upper
+#print axioms Plane.Euler.Net.Series.gas_upper
+#print axioms Plane.Euler.Net.Series.gas_complete
+#print axioms Plane.Euler.Net.Series.uniform_codes
+#print axioms Plane.Euler.Net.Series.original_codes
+#print axioms Plane.Return.Rotation.Field.of_analytic
+#print axioms Plane.Return.Rotation.Field.returns
+#print axioms Plane.Return.Rotation.center_queries
+#print axioms Plane.Return.Rotation.center_equivalence
+#print axioms Plane.Return.Rotation.symbolic_cutoff
+#print axioms Plane.Transverse.angle_no_peak
+#print axioms Plane.Transverse.crossing_order
+#print axioms Plane.Transverse.ordered_sections
+#print axioms Plane.Transverse.analytic_stability
+#print axioms Plane.Transverse.homoclinic_ray
+#print axioms Plane.Departure.departure_iff
+
+#print axioms Plane.Winding.turning
+#print axioms Plane.Winding.surrounds
+#print axioms Plane.Winding.trapping
+#print axioms Plane.Winding.separates
+#print axioms Plane.Transverse.Pole.circuit_rays
+#print axioms Plane.Departure.single_iff
+#print axioms Plane.Departure.implicit_graph
+#print axioms Plane.Departure.nullcline_unique
+#print axioms Plane.Departure.Corner.corner_iff
+#print axioms Plane.Cycle.detected_iff
+#print axioms Plane.Cycle.return_exists
+#print axioms Plane.Cycle.SignChanging.detect
+#print axioms Plane.Cycle.local_iff
+#print axioms Plane.Cycle.acyclic_local
+#print axioms Plane.Cycle.gas_iff
+
+#print axioms Plane.Evolution.PolynomialChart.retiming
+#print axioms Plane.Evolution.PolynomialChart.alternative
+#print axioms Plane.Evolution.PolynomialChart.poles
+#print axioms Plane.Evolution.PolynomialChart.orientation
+#print axioms Plane.Evolution.PolynomialChart.annulus
+#print axioms Plane.Evolution.PolynomialChart.Family.classification
+#print axioms Plane.Cycle.global_upper
+#print axioms Plane.Cycle.local_upper
+#print axioms Plane.Cycle.acyclic_upper
+
 /- Cover private lemmas and auxiliaries as well as the named results. -/
 open Lean in
 set_option maxHeartbeats 0 in
