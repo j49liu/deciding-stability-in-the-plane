@@ -1,5 +1,6 @@
 import Plane.CrossWitness
 import Plane.CrossTracks
+import Plane.CrossLiteral
 
 /-! # Two simple crossings for every accepted input -/
 noncomputable section
@@ -8,6 +9,7 @@ open Scalar Real
 
 structure Classified (U : ℕ → ℕ → Prop) (H : ℕ → ℝ → ℝ) : Prop extends Data U H where
   formula : Regular H
+  literal : Literal H
   analytic : ∀ e, ∃ F : ℂ → ℂ, Differentiable ℂ F ∧ ∀ x : ℝ, F x = H e x
   at_zero : ∃ m : ℕ, ∀ e, H e 0 = 36+16*m
   high : ∀ e, (∀ n, ¬ U e n) → ∀ t, 2 < H e t
@@ -51,7 +53,7 @@ theorem classified_exists (h : Enumerable U) : ∃ H, Classified U H := by
       linarith [(abs_le.mp (ht e n t hB.2)).1])
   have ht' (e n : ℕ) (hn : U e n) : ∃ a b, a < b ∧ ∀ t, B e n t ↔ (t = a ∨ t = b) :=
     two_hits s w.ring (w.gap e) (w.code e n) (w.zero e n hn) (w.positive e n)
-  refine ⟨H,⟨hr.smooth,?_,?_,?_⟩,hr,hr.entire,
+  refine ⟨H,⟨hr.smooth,?_,?_,?_⟩,hr,height_literal w.ring D L,hr.entire,
     ⟨Fintype.card (Option (Fin w.m)),fun e => origin D L _ (w.origin e)⟩,?_,
     fun e t ht => lt_of_not_ge (fun h => (hp e t h).not_ge ht),
     fun e t => simple s w.ring (w.gap e), B,?_,ht',?_,hl⟩
