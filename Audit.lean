@@ -101,6 +101,13 @@ import Plane
 #print axioms Plane.Joint.combined_las
 #print axioms Plane.Joint.joint_theorem
 #print axioms Plane.Oscillator.oscillator_unconditional
+#print axioms Plane.Taylor.isolation_complete
+#print axioms Plane.Joint.orbit_model
+#print axioms Plane.Joint.equilibrium
+#print axioms Plane.Joint.inverted_returns_iff
+#print axioms Plane.Joint.normal_multiplier
+#print axioms Plane.Joint.joint_variational_solution
+#print axioms Plane.Joint.joint_with_circles
 
 /- Cover private lemmas and auxiliaries as well as the named results. -/
 open Lean in
