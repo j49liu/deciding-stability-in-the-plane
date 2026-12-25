@@ -109,6 +109,39 @@ import Plane
 #print axioms Plane.Joint.joint_variational_solution
 #print axioms Plane.Joint.joint_with_circles
 
+#print axioms Plane.Euler.sound
+#print axioms Plane.Euler.capture
+#print axioms Plane.Euler.entry_spec
+#print axioms Plane.Euler.exit_spec
+#print axioms Plane.Euler.observations
+#print axioms Plane.Euler.ode_upper
+#print axioms Plane.Euler.Net.planar_upper
+#print axioms Plane.Euler.Net.sine_oracle
+#print axioms Plane.Euler.Net.sine_upper
+#print axioms Plane.Euler.Net.compact_re
+#print axioms Plane.Euler.Net.turn_tests
+#print axioms Plane.Ray.c1_ray
+#print axioms Plane.Ray.polynomial_ray
+#print axioms Plane.Distance.ray_complete
+#print axioms Plane.Distance.fixed_field
+#print axioms Plane.Distance.extend
+#print axioms Plane.Distance.frontier_lower
+#print axioms Plane.Gate.smooth
+#print axioms Plane.Gate.both
+#print axioms Plane.Gate.elementary
+#print axioms Plane.Cutoff.first_return
+#print axioms Plane.Cutoff.periodic_solution
+#print axioms Plane.Cutoff.radial_order
+#print axioms Plane.Quintic.coefficient_example
+#print axioms Plane.Quintic.jacobian
+#print axioms Plane.Interpolation.Uniform.one_circle
+#print axioms Plane.Interpolation.Uniform.cartesian_program
+#print axioms Plane.Interpolation.Uniform.semistable
+#print axioms Plane.Return.Focus.Disk.propagate
+#print axioms Plane.Return.Focus.Scores.finite_periodic
+#print axioms Plane.Return.Focus.common_jet
+#print axioms Plane.Return.Focus.reduction
+
 /- Cover private lemmas and auxiliaries as well as the named results. -/
 open Lean in
 set_option maxHeartbeats 0 in
