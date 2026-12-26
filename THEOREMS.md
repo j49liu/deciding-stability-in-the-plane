@@ -114,8 +114,7 @@ inverse-fourth-power variant.
 
 ## Sections 6 through 8 and Appendix A
 
-**Theorems 6.2 and 6.8 and Lemmas 6.3–6.7.** Two different steps enter
-the proof. First, [DepartureImplicit](Plane/DepartureImplicit.lean)
+**Theorems 6.2 and 6.8 and Lemmas 6.3–6.7.** [DepartureImplicit](Plane/DepartureImplicit.lean)
 constructs the analytic nullcline by local inversion and proves its
 uniqueness as a germ. The tests `Departure.single_iff` and
 [`Departure.Corner.corner_iff`](Plane/DepartureCornerIff.lean) characterize
@@ -154,7 +153,20 @@ proves the endpoint criterion at every terminal point, regular or singular.
 that every analytic scalar observable is eventually constant or strictly
 monotone along a directed arc.
 
-Second, [ChordOrder](Plane/ChordOrder.lean) proves that successive
+[FoliateSign](Plane/FoliateSign.lean) reduces the nullcline sign to a
+polynomial jet with an exact residual condition. [FoliateCodeRE](Plane/FoliateCodeRE.lean)
+implements this test over the real algebraic numbers. A complete list
+of exceptional roots alone would miss regular points. [FoliateGrid](Plane/FoliateGrid.lean)
+samples the cuts and all intervening and exterior intervals.
+[FoliateInterval](Plane/FoliateInterval.lean) proves that the answer is
+constant within each interval. [FoliateAnswer](Plane/FoliateAnswer.lean)
+verifies both possible answers through the finite tree.
+[FoliateCharacteristic](Plane/FoliateCharacteristic.lean) proves
+`AlgebraicSeries.Guess.characteristic` by running the two searches
+together. On isolated inputs both time orientations are decidable
+using only the program for the convergent algebraic Taylor coefficients.
+
+[ChordOrder](Plane/ChordOrder.lean) proves that successive
 crossings of a transverse segment by a simple orbit occur in order.
 The proof lifts the arguments of secants on the convex domain of pairs
 of distinct ordered times. [LoopRaysAnalytic](Plane/LoopRaysAnalytic.lean)
@@ -165,8 +177,11 @@ semiorbit lemma and `Transverse.local_attraction` for the original
 locally Lipschitz field, with analyticity only at zero. Local attraction
 implies that LS and LAS coincide and are equivalent to absence of an
 outgoing characteristic trajectory. No completeness or global isolation
-hypothesis is needed. Decidability still requires the effective part
-of Theorem 6.2.
+hypothesis is needed. [FoliateStability](Plane/FoliateStability.lean)
+proves the resulting LS and LAS decisions under local attraction.
+Under global attraction the same test also decides GAS. At isolated
+zeros outside the monodromic case, `Guess.off_monodromy` decides LS
+and LAS without an attraction promise.
 
 **Example 6.9.** [Quintic](Plane/Quintic.lean) proves
 `Quintic.coefficient_example` with both degree-five coefficient lists
@@ -342,13 +357,12 @@ a proposed geometric bound when a coefficient disproves it. After the
 last increase the predictor runs on a valid name, with the original
 stage counter. Convergence near zero is still promised.
 
-[GermPredictor](Plane/GermPredictor.lean) proves
-`AlgebraicSeries.Guess.full` for an arbitrary promise domain. It derives
-the isolation test and combines the other tests into one primitive
-recursive prediction procedure. The hypotheses that remain are the
-incoming and outgoing tests on isolated inputs, the LS test on
-nonisolated inputs, and local analytic nonaccumulation. The tests
-may themselves supply convergent guesses.
+[GermPredictor](Plane/GermPredictor.lean) supplies the isolation test.
+In [FoliateCharacteristic](Plane/FoliateCharacteristic.lean),
+`AlgebraicSeries.Guess.isolated_predictions` now uses only local
+analytic nonaccumulation beyond the isolated input assumptions.
+`Guess.predictions_of_arms` works on arbitrary promise domains given
+nonaccumulation and a convergent LS test on nonisolated inputs.
 
 **Proposition 9.2.** [Changes](Plane/Changes.lean) proves both
 `Horizontal.computable_prediction` and `Horizontal.no_revision_bound`.
@@ -500,11 +514,10 @@ formulation in the same file.
 
 ## What a complete verification would still require
 
-The remaining local tasks include assembling the characteristic decision
-from the terminal signs and the finite tree, and computing with equilibrium
-arms in Section 7. Appendix A still requires the analytic passage models
-and their finiteness theorem. These gaps affect the general local decisions
-and the test for the two-pole class in Section 10.
+Section 7 requires effective operations on equilibrium arms.
+Appendix A still requires the analytic passage models and their
+finiteness theorem. Section 10 needs an effective test for membership
+in the two-pole class, including the programs for both local charts.
 The monodromic polynomial results do not decide whether a given field
 satisfies the promise. The general Noetherian input compiler and several
 conversions to derivative names also remain to be checked. The

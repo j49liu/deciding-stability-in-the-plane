@@ -376,6 +376,29 @@ import Plane
 #print axioms Plane.Foliate.region_step
 #print axioms Plane.Foliate.incoming_terminal
 
+#print axioms Plane.Foliate.Grid.Full.sample
+#print axioms Plane.Foliate.Grid.full_re
+#print axioms Plane.Foliate.Grid.Same.incoming
+#print axioms Plane.Foliate.gather_iff
+#print axioms Plane.Foliate.walk_program
+#print axioms Plane.Foliate.curve_re
+#print axioms Plane.Foliate.endpoint_re
+#print axioms Plane.Foliate.incoming_sign
+#print axioms Plane.Foliate.sign_search
+#print axioms Plane.Foliate.decision
+#print axioms Plane.AlgebraicSeries.Guess.characteristic
+#print axioms Plane.AlgebraicSeries.Guess.local_attraction
+#print axioms Plane.AlgebraicSeries.Guess.global_attraction
+#print axioms Plane.AlgebraicSeries.Guess.off_monodromy
+#print axioms Plane.AlgebraicSeries.Guess.isolated_predictions
+#print axioms Plane.AlgebraicSeries.Guess.predictions_of_arms
+#print axioms Plane.Foliate.Sign.graph_sign
+#print axioms Plane.Foliate.polynomial_sign
+#print axioms Plane.Foliate.Curve.search_iff
+#print axioms Plane.Foliate.Valid.walk_iff
+#print axioms Plane.Foliate.Endpoint.valid
+#print axioms Plane.Foliate.Valid.start_iff
+
 /- Cover private lemmas and auxiliaries as well as the named results. -/
 open Lean in
 set_option maxHeartbeats 0 in
