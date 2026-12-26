@@ -1,6 +1,7 @@
-"""Check the polynomial applications against Gerko's proof on Lean 4.35."""
+"""Check the polynomial and analytic applications against Gerko's proof on Lean 4.35."""
 
 import argparse
+from graphlib import TopologicalSorter
 import os
 from pathlib import Path
 import re
@@ -15,6 +16,11 @@ IMPORTS = {
     "Plane.GerkoStatement": "Hilbert16.ODE",
     "Plane.GerkoGermFlow": "Dulac.Flow.GermFlow",
 }
+LEAN_IMPORT = re.compile(
+    r"^[ \t]*(?:(?:public|meta|private)[ \t]+)*import[ \t]+(?:all[ \t]+)?([\w.]+)",
+    re.MULTILINE,
+)
+COMPANION = ("Plane.", "Scalar.", "Rates.", "OAI.")
 
 
 def run(*args, cwd=WORK):
@@ -44,14 +50,30 @@ def stage_upstream(repo):
         config.write('\n[[lean_lib]]\nname = "OAI"\nleanOptions = {autoImplicit = false}\n')
 
 
-def stage_companion():
+def module_path(mod):
+    return Path(*mod.split(".")).with_suffix(".lean")
+
+
+def uniform_plan():
+    source = ROOT / "uniform"
+    imports = {
+        ".".join(file.relative_to(source).with_suffix("").parts): LEAN_IMPORT.findall(file.read_text())
+        for file in sorted(source.rglob("*.lean"))
+    }
+    if "Applications" not in imports:
+        raise SystemExit("Missing uniform/Applications.lean")
+    order = list(TopologicalSorter({
+        mod: [dep for dep in deps if dep in imports] for mod, deps in imports.items()
+    }).static_order())
+    targets = sorted({dep for mod in order for dep in imports[mod] if dep.startswith(COMPANION)})
+    return order, targets
+
+
+def stage_companion(order, targets):
     # Copy the dependencies of the applications. Import the original
     # definitions and flow proof in place of the Lean 4.34 ports.
     if not (ROOT / ".lake/proofs/lean/OAI/NumberTheory/SingleFold").is_dir():
         raise SystemExit("Run ./fetch-proofs.sh first.")
-    imports = re.compile(r"^import ((?:Plane|Scalar|Rates|OAI)\.[\w.]+)", re.MULTILINE)
-    applications = (ROOT / "uniform" / "Applications.lean").read_text()
-    targets = imports.findall(applications)
     pending = targets.copy()
     seen = set()
     while pending:
@@ -59,7 +81,7 @@ def stage_companion():
         if mod in seen:
             continue
         seen.add(mod)
-        rel = Path(*mod.split(".")).with_suffix(".lean")
+        rel = module_path(mod)
         if mod in IMPORTS:
             code = f"import {IMPORTS[mod]}\n"
         else:
@@ -72,14 +94,49 @@ def stage_companion():
                     "exact ⟨hS.toFinset, by simpa only [Set.Finite.coe_toFinset] using htop⟩",
                     "exact AddGroup.fg_iff.mpr ⟨S, htop, hS⟩",
                 )
-            pending.extend(imports.findall(code))
+            pending.extend(dep for dep in LEAN_IMPORT.findall(code) if dep.startswith(COMPANION))
         (WORK / rel).parent.mkdir(parents=True, exist_ok=True)
         (WORK / rel).write_text(code)
-    (WORK / "Applications.lean").write_text(applications)
-    return targets
+    for mod in order:
+        rel = module_path(mod)
+        (WORK / rel).parent.mkdir(parents=True, exist_ok=True)
+        (WORK / rel).write_text((ROOT / "uniform" / rel).read_text())
 
 
-def audit():
+def audit_script(order):
+    # A non-module Lean file loads private declarations. Reimporting the
+    # applications here includes their own declarations in moduleData.
+    imports = "".join(f"import {mod}\n" for mod in order)
+    names = ", ".join(f"`{mod}" for mod in order)
+    return imports + f"""
+open Lean in
+set_option maxHeartbeats 0 in
+run_cmd do
+  let env ← getEnv
+  if env.header.moduleNames.contains `Challenge then
+    throwError "The challenge must not be imported"
+  let applications := #[{names}]
+  for mod in applications do
+    unless env.header.moduleNames.contains mod do
+      throwError "Missing application module {{mod}}"
+  let mut modules : Nat := 0
+  let mut declarations : Nat := 0
+  for mod in env.header.moduleNames, data in env.header.moduleData do
+    unless applications.contains mod || (`Plane).isPrefixOf mod || (`Scalar).isPrefixOf mod ||
+        (`Rates).isPrefixOf mod || (`OAI).isPrefixOf mod do continue
+    modules := modules + 1
+    for name in data.constNames do
+      unless (env.find? name).isSome do
+        throwError "Missing declaration {{name}} from {{mod}}"
+      for dep in ← collectAxioms name do
+        unless #[`propext, `Classical.choice, `Quot.sound].contains dep do
+          throwError "Unexpected axiom {{dep}} in {{name}} from {{mod}}"
+      declarations := declarations + 1
+  logInfo m!"Checked {{declarations}} declarations in {{modules}} application and companion modules"
+"""
+
+
+def audit(order):
     # Each module can cost five Linux memory mappings. Exclude the two
     # optional compiler IR files from the imported upstream proof while
     # keeping all three parts of each .olean, including private declarations.
@@ -95,8 +152,16 @@ def audit():
                 link = Path(temp) / f.relative_to(built)
                 link.parent.mkdir(parents=True, exist_ok=True)
                 link.symlink_to(f)
-        for file in ("scripts/Audit.lean", "Applications.lean"):
-            run("lake", "env", "env", f"LEAN_PATH={temp}{os.pathsep}{path}", "lean", file)
+        lean = ("lake", "env", "env", f"LEAN_PATH={temp}{os.pathsep}{path}", "lean")
+        run(*lean, "scripts/Audit.lean")
+        for mod in order:
+            rel = module_path(mod)
+            output = built / rel.with_suffix(".olean")
+            output.parent.mkdir(parents=True, exist_ok=True)
+            run(*lean, "-o", output, rel)
+        script = Path("scripts/UniformAudit.lean")
+        (WORK / script).write_text(audit_script(order))
+        run(*lean, script)
 
 
 def verify():
@@ -106,11 +171,12 @@ def verify():
     args = parser.parse_args()
     WORK.mkdir(parents=True, exist_ok=True)
     stage_upstream(args.source)
-    targets = stage_companion()
+    order, targets = uniform_plan()
+    stage_companion(order, targets)
     if not args.cached:
         run("lake", "exe", "cache", "get")
     run("lake", "build", "Solution", "Dulac", "Hilbert16", *targets)
-    audit()
+    audit(order)
 
 
 if __name__ == "__main__":

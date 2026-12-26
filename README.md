@@ -2,17 +2,19 @@
 
 Lean 4 companion to Jun Liu’s manuscript *Deciding stability in the plane*.
 The [theorem guide](THEOREMS.md) tracks the paper section by section.
-The proofs cover the explicit families, the polynomial predictors,
-the rational two-pole classification and the local analysis of curves
-of equilibria. For finite Noetherian chains and rational polynomials
-they decide both local stability questions off monodromy. For convergent
-algebraic Taylor programs they give a halting-oracle decision for
-Lyapunov stability at nonisolated zeros.
+The formalization proves the stability classifications for the explicit
+families and the rational two-pole classification. At nonmonodromic
+equilibria of finite Noetherian chains and rational polynomials, both
+local stability questions are decidable. For convergent Taylor programs
+with exact algebraic coefficients, one primitive recursive procedure
+predicts both answers. Each answer eventually stabilizes. The predictor
+requires neither an isolation promise nor a convergence radius.
 
-The joint limit prediction for arbitrary analytic germs still depends
-on local nonaccumulation of isolated periodic orbits. The proof in
-Appendix A needs a construction of the local transition equations for
-every monodromic analytic germ.
+The joint analytic result is [`Plane.Uniform.analytic`](uniform/Analytic.lean).
+It uses the Lean 4.35 build. The main build alone states local
+nonaccumulation as a hypothesis in the predictions. The second build
+proves it using the real resolution and passage constructions here
+and the upstream finiteness theorem.
 
 ## Where to start
 
@@ -175,8 +177,12 @@ The second build is substantial. It compiles over 3,000 upstream modules.
 With an existing Git checkout containing the pinned revision, pass
 `--source /path/to/hilbert-16-uniform`. Use `--cached` to skip the Mathlib
 cache download if the staging project already has its dependencies.
-The same build also verifies a local finiteness argument for analytic
-return maps that factor into a finite sequence of transitions with
-coded graph equations. See `Plane.Uniform.Coded.Word` for the required
-representation and `Plane.Uniform.Coded.germs` for the resulting
-predictions from exact Taylor coefficients.
+[Analytic.lean](uniform/Analytic.lean) proves local nonaccumulation
+at arbitrary analytic monodromic equilibria and closes the two
+prediction theorems. [CircuitReturn](Plane/CircuitReturn.lean)
+constructs the comparison around the singularity.
+[Endpoints](uniform/Endpoints.lean) supplies the two scalar models,
+[Links](uniform/Links.lean) composes and reverses their passages, and
+[Laws](uniform/Laws.lean) verifies the hypotheses needed for the
+comparison. The last audit imports the application modules themselves
+and checks all their declarations, including private auxiliaries.

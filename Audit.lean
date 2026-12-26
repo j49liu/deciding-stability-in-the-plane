@@ -728,6 +728,48 @@ import Plane
 #print axioms Plane.AlgebraicSeries.Guess.all_predictions
 #print axioms Plane.AlgebraicSeries.Guess.all_polynomial_germs
 
+#print axioms Plane.Foliate.Circuit.normal_zero
+#print axioms Plane.Foliate.Circuit.free
+#print axioms Plane.Foliate.Circuit.saddle
+#print axioms Plane.Foliate.Circuit.Quiet.invariant
+#print axioms Plane.Foliate.Circuit.glue
+#print axioms Plane.Foliate.Circuit.Children.across
+#print axioms Plane.Foliate.Circuit.Tracks.step
+#print axioms Plane.Foliate.Circuit.compare
+#print axioms Plane.Foliate.Circuit.Edge.solve
+#print axioms Plane.Foliate.Circuit.Edge.chart
+#print axioms Plane.Foliate.Circuit.regular
+#print axioms Plane.Foliate.Circuit.close
+#print axioms Plane.Foliate.Circuit.lap
+#print axioms Plane.Foliate.Circuit.orientable
+#print axioms Plane.Foliate.Circuit.Cut.speed
+#print axioms Plane.Foliate.Circuit.Cut.side
+#print axioms Plane.Foliate.Circuit.label_tracks
+#print axioms Plane.Foliate.Circuit.label_depart
+#print axioms Plane.Foliate.Circuit.label_reverse
+#print axioms Plane.Foliate.Circuit.section_exists
+#print axioms Plane.Foliate.Circuit.noSmall_reverse
+#print axioms Plane.Foliate.Circuit.Hyper.normalize
+#print axioms Plane.Foliate.Circuit.Hyper.Normal.forward
+#print axioms Plane.Foliate.Circuit.Hyper.Normal.backward
+#print axioms Plane.Foliate.Circuit.endpoint_strictAnti
+#print axioms Plane.Foliate.Circuit.Hyper.Normal.transition
+#print axioms Plane.Foliate.Circuit.DampedLaw.hyper
+#print axioms Plane.Weak.primitive
+#print axioms Plane.Weak.normalize
+#print axioms Plane.Weak.additive
+#print axioms Plane.Weak.Additive.log_slope
+#print axioms Plane.Weak.Additive.inverse_push
+#print axioms Plane.Weak.Additive.transition
+#print axioms Plane.Weak.exit_section
+#print axioms Plane.Weak.Additive.entrance
+#print axioms Plane.Weak.Additive.exit
+#print axioms Plane.Foliate.Circuit.AdditiveLaw.weak
+#print axioms Plane.Foliate.Circuit.cornerLaw
+#print axioms Plane.Foliate.Circuit.DampedLaw.corner
+#print axioms Plane.Foliate.Circuit.Oriented.section
+#print axioms Plane.Foliate.Circuit.PassageLaw.nonaccumulation
+
 /- Cover private lemmas and auxiliaries as well as the named results. -/
 open Lean in
 set_option maxHeartbeats 0 in

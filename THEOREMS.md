@@ -557,8 +557,41 @@ use the same forward code. After a common restriction, `trim_finite`
 applies the upstream theorem to the full tuple of matching equations.
 `Word.noSmall` excludes small isolated periodic orbits and `germs`
 yields stabilizing LS and LAS predictions from exact coefficients.
-Constructing such a circuit for every monodromic analytic germ remains
-open in this formalization.
+[CircuitTerminal](Plane/CircuitTerminal.lean) excludes singular free
+points and proves the opposite signs at a corner.
+[CircuitInvariant](Plane/CircuitInvariant.lean) excludes a transverse
+exceptional curve by projecting a characteristic trajectory at a
+neighboring regular point. [CircuitInduction](Plane/CircuitInduction.lean)
+propagates the two local comparisons through the tree of blow-ups.
+The comparison uses a label constant along curves tangent to the field.
+On a line of slopes the comparison holds on punctured intervals.
+Overlapping intervals identify the labels even if one does not know
+the value on the central direction itself.
+
+[CircuitRegular](Plane/CircuitRegular.lean) solves for an analytic
+change of section along a regular edge. [CircuitHyper](Plane/CircuitHyper.lean)
+linearizes the equation on one axis of a hyperbolic corner.
+[CircuitHyperTransition](Plane/CircuitHyperTransition.lean) proves
+positivity, strict ordering and convergence to zero at the exit.
+[WeakNormalize](Plane/WeakNormalize.lean) removes the dependence on
+the fast variable through any prescribed finite order.
+[WeakAdditive](Plane/WeakAdditive.lean) constructs the analytic
+coordinate at a weak corner, and [WeakLaw](Plane/WeakLaw.lean)
+returns the exit to a straight section. [CircuitCorner](Plane/CircuitCorner.lean)
+accounts for the possible signs, swaps and changes of clock.
+
+[CircuitSlit](Plane/CircuitSlit.lean) uses the radius of the first hit
+of a ray as a label. [CircuitReturn](Plane/CircuitReturn.lean) shows
+that on the two sides of the ray one obtains the first-return germ
+and the identity. In [Links](uniform/Links.lean), `Linked P g` means that
+P agrees with g after a finite sequence of coded changes. This relation
+is symmetric and transitive. [Endpoints](uniform/Endpoints.lean) and
+[Laws](uniform/Laws.lean) verify the two endpoint operations with the
+upstream domains and prove that all local changes preserve this relation.
+Thus `Linked P id` holds and `Linked.word` supplies the circuit for P.
+[Analytic](uniform/Analytic.lean) proves `Uniform.nonaccumulation`,
+`Uniform.analytic` and `Uniform.chains` without a finiteness hypothesis
+on the input field.
 
 **Proposition 8.6.** [RotationExtension](Plane/RotationExtension.lean)
 and [RotationSection](Plane/RotationSection.lean) construct the analytic
@@ -776,11 +809,11 @@ periodic solutions, and Π⁰₂-completeness and undecidability of GAS. The
 local flow construction discharges the flow hypothesis in the earlier
 formulation in the same file.
 
-## What a complete verification would still require
+## Scope
 
-The missing step in Appendix A is to construct the coded passage
-equations for arbitrary monodromic analytic germs. The general analytic
-prediction theorem retains the nonaccumulation hypothesis.
+The main build separates local nonaccumulation from the prediction
+argument. The Lean 4.35 build supplies the proof of nonaccumulation
+and combines it with the predictions.
 The four smooth examples have uniform
 derivative tables, and Lemma 4.2 has explicit constants for arithmetic
 and sine expressions with bounded reciprocals. The unrestricted polynomial GAS problem remains an open question in the manuscript.
