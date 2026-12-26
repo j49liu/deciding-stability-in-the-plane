@@ -444,6 +444,22 @@ import Plane
 #print axioms Plane.Chain.identity
 #print axioms Plane.Chain.zero_germ
 
+#print axioms Plane.Branch.jet_mul
+#print axioms Plane.Branch.jet_deriv
+#print axioms Plane.Chain.monic
+#print axioms Plane.Chain.monic_re
+#print axioms Plane.Branch.Chart.data
+#print axioms Plane.Branch.coeff_iff
+#print axioms Plane.Branch.coeff_re
+#print axioms Plane.Branch.bound_complete
+#print axioms Plane.Branch.bound_sound
+#print axioms Plane.Branch.Chart.action
+#print axioms Plane.Branch.relation
+#print axioms Plane.Branch.accept_re
+#print axioms Plane.Branch.reject_re
+#print axioms Plane.Branch.Chart.accept
+#print axioms Plane.Branch.implicit_identity
+
 /- Cover private lemmas and auxiliaries as well as the named results. -/
 open Lean in
 set_option maxHeartbeats 0 in

@@ -212,7 +212,7 @@ proves vanishing of the lower vertical derivatives along a single
 analytic center. [ResolveCenterMark](Plane/ResolveCenterMark.lean)
 divides out the graph power and identifies the remaining unit. A finite
 marked path exists exactly when the equilibrium is nonisolated. The
-general algorithm still requires an effective identity test at marks.
+identity test at marks is described below.
 
 [ProjectLocalDecision](Plane/ProjectLocalDecision.lean) decides whether
 a bivariate polynomial with algebraic coefficients is nonzero throughout
@@ -235,6 +235,17 @@ checks the required polynomial identities on integer grids.
 proves the leaf-sign and strip estimates. [ReturnIndicial](Plane/ReturnIndicial.lean)
 and [ReturnImplicit](Plane/ReturnImplicit.lean) prove the indicial
 polynomial and the finite identity test under the graph hypotheses.
+[BranchIdentity](Plane/BranchIdentity.lean) proves the decision in
+Lemma 7.3 for the actual finite chain presentation. The input supplies
+the two polynomials and the exceptional exponent a. The simple equation
+P obtained after division by xᵃ and its solution are promises.
+[BranchCode](Plane/BranchCode.lean) computes the shifted coefficients.
+[BranchCurve](Plane/BranchCurve.lean) computes the restrictions from
+finite polynomial approximations. [BranchRelation](Plane/BranchRelation.lean)
+gives the monic relation and [BranchUnit](Plane/BranchUnit.lean)
+identifies the tangential derivative on the curve.
+[BranchWindow](Plane/BranchWindow.lean) certifies the first shifted
+row and a bound beyond all possible indicial roots.
 [Isolation](Plane/Isolation.lean) proves c.e.-completeness of isolation
 on one family of polynomial Taylor programs.
 
@@ -554,8 +565,8 @@ formulation in the same file.
 
 Section 7 requires effective operations on equilibrium arms.
 Appendix A still requires the analytic passage models and their
-finiteness theorem. The formalization of finite chains covers the
-local Taylor program and ordinary identity test. The implicit identity
-test at a mark and several conversions to derivative names still
-require verification. The
+finiteness theorem. Finite chains have both identity decisions,
+including restriction to an implicit curve. Their application to
+the full marked tree and several conversions to derivative names
+still require verification. The
 unrestricted polynomial GAS problem remains an open question in the manuscript.

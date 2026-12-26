@@ -17,16 +17,16 @@ theorem times_value (v : ℕ → ℝ) (p q : Poly) :
   | nil => simp [value]
   | cons w p ih => rw [List.flatMap_cons, value_append, hw, ih, value_cons, add_mul]
 
-private abbrev RingOf (e : ℕ) := MvPolynomial (Fin (get e).1.length) K
+abbrev RingOf (e : ℕ) := MvPolynomial (Fin (get e).1.length) K
 
 private def symbol (e i : ℕ) : RingOf e :=
   if h : i < (get e).1.length then MvPolynomial.X ⟨i,h⟩
   else MvPolynomial.C (lift (row e i).1)
 
-private def form (e : ℕ) (p : Poly) : RingOf e :=
+def form (e : ℕ) (p : Poly) : RingOf e :=
   (p.map fun w => (w.map (symbol e)).prod).sum
 
-private def specialize (e : ℕ) (v : ℕ → ℝ) : RingOf e →+* ℝ :=
+def specialize (e : ℕ) (v : ℕ → ℝ) : RingOf e →+* ℝ :=
   MvPolynomial.eval₂Hom κ (fun i => v i.val)
 
 private theorem specialize_symbol (e : ℕ) (v : ℕ → ℝ) (i : ℕ) :
@@ -35,7 +35,7 @@ private theorem specialize_symbol (e : ℕ) (v : ℕ → ℝ) (i : ℕ) :
   · simp [symbol, specialize, env, h, MvPolynomial.eval₂Hom_X']
   · simp [symbol, specialize, env, h, initial, κ, MvPolynomial.eval₂Hom]
 
-private theorem specialize_form (e : ℕ) (v : ℕ → ℝ) (p : Poly) :
+theorem specialize_form (e : ℕ) (v : ℕ → ℝ) (p : Poly) :
     specialize e v (form e p) = value (env e v) p := by
   simp only [form, value, map_list_sum, map_list_prod, List.map_map, Function.comp_def,
     specialize_symbol]
@@ -68,7 +68,7 @@ private theorem form_onto (e : ℕ) : Function.Surjective (form e) := by
       rw [ih]
 
 
-private def family (e : ℕ) (B : List Poly) : Set (RingOf e) :=
+def family (e : ℕ) (B : List Poly) : Set (RingOf e) :=
   form e '' {p | p ∈ B}
 
 private theorem family_cons (e : ℕ) (p : Poly) (B : List Poly) :
@@ -76,7 +76,7 @@ private theorem family_cons (e : ℕ) (p : Poly) (B : List Poly) :
   have h : {q | q ∈ p :: B} = insert p {q | q ∈ B} := by ext; simp
   rw [family, h, Set.image_insert_eq, family]
 
-private theorem combination (e : ℕ) (B : List Poly) (f : RingOf e)
+theorem combination (e : ℕ) (B : List Poly) (f : RingOf e)
     (hf : f ∈ Submodule.span (RingOf e) (family e B)) :
     ∃ C : List Poly, ∀ v : ℕ → ℝ,
       specialize e v f = value (env e v) (combo B C) := by
