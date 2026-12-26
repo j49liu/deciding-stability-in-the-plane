@@ -47,10 +47,10 @@ equations for arbitrary analytic germs.
   input, including a nonisolated equilibrium.
 * [Analytic division](Plane/DivideFactor.lean) removes a scalar factor
   from any nonzero analytic planar field germ. The residual field
-  has no other zero nearby. [The sector criterion](Plane/SectorCriterion.lean)
-  characterizes instability by a limiting orbit of a divided field,
-  given the sector data. [An example](Plane/SectorExample.lean)
-  shows why the limiting orbit can lie on a stationary curve.
+  has no other zero nearby. [The sector lemma](Plane/SectorLemma.lean)
+  constructs the complementary sectors and characterizes instability
+  by an orbit in a sector or on an invariant boundary. [An example](Plane/SectorExample.lean)
+  shows why boundary orbits matter.
 * [The prediction theorem](Plane/Changes.lean) gives Taylor programs for
   polynomial fields whose stability admits convergent computable
   predictions with no computable bound on the number of revisions.

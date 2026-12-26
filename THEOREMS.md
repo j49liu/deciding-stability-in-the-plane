@@ -338,8 +338,17 @@ equilibrium at zero. The scalar factor and the residual field are
 analytic. The residual field has no zeros in a punctured neighborhood.
 This is an existence proof.
 
+[ArmProject](Plane/ArmProject.lean) projects the resolved curves to
+a finite family of analytic arcs covering the zero set. The projections
+are injective near zero and two distinct punctured branches are disjoint.
 [SectorRadial](Plane/SectorRadial.lean) gives radial coordinates on
-a nonconstant analytic half-branch. [SectorClock](Plane/SectorClock.lean)
+each half-branch. [SectorSeparate](Plane/SectorSeparate.lean) compares
+directions after a common power substitution. [SectorAnalyticFan](Plane/SectorAnalyticFan.lean)
+constructs the finite family of complementary sectors.
+[SectorFrontier](Plane/SectorFrontier.lean) proves that exactly two
+sectors meet at each punctured arm.
+
+[SectorClock](Plane/SectorClock.lean)
 changes time on each compact arc. [SectorCompact](Plane/SectorCompact.lean)
 retains approximation by interior arcs when taking limits and translating
 time. [SectorWinding](Plane/SectorWinding.lean) excludes periods by a
@@ -358,6 +367,20 @@ direction and approximable on each finite interval from the sector.
 interior orbits and locally invariant boundaries. [SectorExample](Plane/SectorExample.lean)
 proves instability of the vertical shear even though it has no nontrivial
 backward connection.
+
+[SectorModel](Plane/SectorModel.lean) constructs complete representatives.
+[SectorReduction](Plane/SectorReduction.lean) multiplies the residual
+field by the squared radius, so a regular endpoint is also treated in
+infinite time, and chooses the appropriate sign on each sector.
+[SectorContact](Plane/SectorContact.lean) and [SectorClassify](Plane/SectorClassify.lean)
+prove local invariance or transversality. [SectorSupport](Plane/SectorSupport.lean)
+uses local coordinates to prove that a crossing leaves the closed sector.
+[SectorLemma](Plane/SectorLemma.lean) proves `Sector.sector_lemma`
+for a nonzero analytic germ at a nonisolated equilibrium. Instability
+is equivalent to a reversed divided orbit approaching zero in a sector
+or on an invariant arm with limiting direction. An orbit approaching
+zero anywhere in the closed sector also suffices. The proof needs
+no effective description of the sectors.
 
 **Theorem 8.1, Lemmas 8.2–8.3 and Corollary 8.4.**
 [Incoming](Plane/Incoming.lean) treats an isolated analytic equilibrium
@@ -665,9 +688,8 @@ formulation in the same file.
 
 ## What a complete verification would still require
 
-Section 7 still needs the construction of the sector data and an
-effective test of the resulting departures at nonisolated equilibria.
-The analytic factorization, the instability test given those data,
+Section 7 still needs an effective test of the departures at
+nonisolated equilibria. The analytic factorization, sector lemma,
 isolation and individual graph tests are proved. Appendix A needs the
 geometric construction of the coded passage equations. The four smooth examples have uniform
 derivative tables, and Lemma 4.2 has explicit constants for arithmetic

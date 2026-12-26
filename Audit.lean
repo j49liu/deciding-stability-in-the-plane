@@ -561,6 +561,45 @@ import Plane
 #print axioms Plane.Divide.regular_factor
 #print axioms Plane.Divide.primitive
 
+#print axioms Plane.Resolve.Arm.family
+#print axioms Plane.Resolve.Arm.parametrize
+#print axioms Plane.Resolve.Arm.Parametrizes.injective
+#print axioms Plane.Resolve.Arm.Parametrizes.halves
+#print axioms Plane.Resolve.Arm.Parametrizes.disjoint
+#print axioms Plane.Resolve.Arm.Parametrizes.zero_set
+#print axioms Plane.Sector.Radial.ramified
+#print axioms Plane.Sector.Radial.separate
+#print axioms Plane.Sector.reduce
+#print axioms Plane.Sector.fan_of_list
+#print axioms Plane.Sector.fan
+#print axioms Plane.Sector.Fan.excluded
+#print axioms Plane.Sector.analytic_fan
+#print axioms Plane.Sector.model
+#print axioms Plane.Sector.Model.complete
+#print axioms Plane.Sector.Model.ls
+#print axioms Plane.Sector.reduction
+#print axioms Plane.Sector.Reduction.piece
+#print axioms Plane.Sector.Reduction.test
+#print axioms Plane.Sector.analytic_test
+
+#print axioms Plane.Sector.Side.tail_iff
+#print axioms Plane.Sector.Side.closed_iff
+#print axioms Plane.Sector.unstable_iff_halfOrbit
+#print axioms Plane.Sector.unstable_iff_closed
+#print axioms Plane.Sector.Fan.incident
+#print axioms Plane.Sector.Fan.frontier_local
+#print axioms Plane.Sector.Fan.two_frontiers
+#print axioms Plane.Sector.zero_transfer
+#print axioms Plane.Sector.branch_coordinates
+#print axioms Plane.Sector.contact_alternative
+#print axioms Plane.Sector.tangent_solution
+#print axioms Plane.Sector.Fan.transverse
+#print axioms Plane.Sector.contacts
+#print axioms Plane.Sector.Fan.classified
+#print axioms Plane.Sector.Model.half
+#print axioms Plane.Sector.Reduction.criterion
+#print axioms Plane.Sector.sector_lemma
+
 /- Cover private lemmas and auxiliaries as well as the named results. -/
 open Lean in
 set_option maxHeartbeats 0 in
