@@ -29,6 +29,10 @@ and the analytic finiteness argument in Appendix A remain open here.
   whether an isolated zero admits an incoming or outgoing characteristic
   arc. No convergence radius is required. [The stability decisions](Plane/FoliateStability.lean)
   cover local attraction, global attraction and isolated nonmonodromic zeros.
+* [The Noetherian compiler](Plane/ChainCompiler.lean) gives those decisions
+  directly from polynomial differential equations and algebraic initial
+  values. [The identity test](Plane/ChainIdentity.lean) decides whether
+  an ordinary chain expression vanishes near zero.
 * [The prediction theorem](Plane/Changes.lean) gives Taylor programs for
   polynomial fields whose stability admits convergent computable
   predictions with no computable bound on the number of revisions.

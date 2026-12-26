@@ -425,6 +425,25 @@ import Plane
 #print axioms Plane.AlgebraicSeries.asymptotic_bound
 #print axioms Plane.AlgebraicSeries.Guess.polynomial_isolated
 
+#print axioms Plane.Chain.sample_known
+#print axioms Plane.Chain.sample_eq
+#print axioms Plane.Chain.ray_deriv
+#print axioms Plane.Chain.System.on_ray
+#print axioms Plane.Chain.Represents.samples
+#print axioms Plane.Chain.Samples.coefficients
+#print axioms Plane.Chain.Represents.compile
+#print axioms Plane.Chain.graph_re
+#print axioms Plane.Chain.characteristics
+#print axioms Plane.Chain.off_monodromy
+#print axioms Plane.Chain.local_attraction
+#print axioms Plane.Chain.global_attraction
+#print axioms Plane.Chain.basis
+#print axioms Plane.Chain.equal_re
+#print axioms Plane.Chain.vanishes_steps
+#print axioms Plane.Chain.witness_iff
+#print axioms Plane.Chain.identity
+#print axioms Plane.Chain.zero_germ
+
 /- Cover private lemmas and auxiliaries as well as the named results. -/
 open Lean in
 set_option maxHeartbeats 0 in

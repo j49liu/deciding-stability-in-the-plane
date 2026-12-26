@@ -183,6 +183,16 @@ Under global attraction the same test also decides GAS. At isolated
 zeros outside the monodromic case, `Guess.off_monodromy` decides LS
 and LAS without an attraction promise.
 
+[Chain](Plane/Chain.lean) encodes finite Noetherian chains. A row
+gives an initial algebraic value and two polynomials for the partial
+derivatives. The coordinates may themselves be generators. The
+analytic realization and the equilibrium condition are promises.
+[ChainDiff](Plane/ChainDiff.lean) differentiates along lines of integer
+slope. [ChainGrid](Plane/ChainGrid.lean) recovers a degree-n Taylor
+block from n + 1 such directions. [ChainCompiler](Plane/ChainCompiler.lean)
+proves the characteristic and stability decisions directly for this
+input language. The argument uses no effective bound on a complex disk.
+
 **Example 6.9.** [Quintic](Plane/Quintic.lean) proves
 `Quintic.coefficient_example` with both degree-five coefficient lists
 given by programs. The origin is the sole zero and attracts every
@@ -211,6 +221,15 @@ squarefree polynomial with the same zero set. It tests one fiber in
 the first open interval of the projection. A zero along an entire edge
 is checked separately. [ProjectTable](Plane/ProjectTable.lean) derives
 `AlgebraicSeries.table_isolation` for finite algebraic tables.
+
+[ChainIdentity](Plane/ChainIdentity.lean) decides whether an expression
+in a chain vanishes identically near zero. The positive certificate is
+a finite list of polynomials vanishing at the initial point. The ideal
+they generate contains their derivatives along two independent directions.
+[ChainIdealBasis](Plane/ChainIdealBasis.lean) proves existence by finite
+generation. [ChainWitness](Plane/ChainWitness.lean) proves sufficiency
+using the product rule at every order. [ChainIdealEq](Plane/ChainIdealEq.lean)
+checks the required polynomial identities on integer grids.
 
 [ReturnSector](Plane/ReturnSector.lean)
 proves the leaf-sign and strip estimates. [ReturnIndicial](Plane/ReturnIndicial.lean)
@@ -535,6 +554,8 @@ formulation in the same file.
 
 Section 7 requires effective operations on equilibrium arms.
 Appendix A still requires the analytic passage models and their
-finiteness theorem. The general Noetherian input compiler and several
-conversions to derivative names also remain to be checked. The
+finiteness theorem. The formalization of finite chains covers the
+local Taylor program and ordinary identity test. The implicit identity
+test at a mark and several conversions to derivative names still
+require verification. The
 unrestricted polynomial GAS problem remains an open question in the manuscript.
