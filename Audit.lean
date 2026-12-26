@@ -399,6 +399,32 @@ import Plane
 #print axioms Plane.Foliate.Endpoint.valid
 #print axioms Plane.Foliate.Valid.start_iff
 
+#print axioms Plane.Isolates.Level.Project.squarefree
+#print axioms Plane.Isolates.Level.Project.eliminate
+#print axioms Plane.Isolates.Level.Project.roots_exists
+#print axioms Plane.Isolates.Level.Project.fiber_re
+#print axioms Plane.Isolates.Level.Project.transport
+#print axioms Plane.Isolates.Level.Project.real_iff
+#print axioms Plane.Isolates.Level.Project.certificate_re
+#print axioms Plane.Isolates.Level.Project.zero_re
+#print axioms Plane.Isolates.Level.Project.nonzero_re
+#print axioms Plane.Evolution.PolynomialChart.pole_tests_iff
+#print axioms Plane.Evolution.PolynomialChart.pole_decide
+#print axioms Plane.Evolution.PolynomialChart.Rational.field_data
+#print axioms Plane.Evolution.PolynomialChart.Rational.infinity_data
+#print axioms Plane.Evolution.PolynomialChart.Rational.unique_decision
+#print axioms Plane.Evolution.PolynomialChart.Rational.admissible_decision
+#print axioms Plane.Evolution.PolynomialChart.Rational.two_pole
+
+#print axioms Plane.Isolates.Level.Project.alternatives
+#print axioms Plane.Isolates.Level.Project.section_decision
+#print axioms Plane.AlgebraicSeries.table_isolation
+#print axioms Plane.AlgebraicSeries.table_characteristics
+#print axioms Plane.AlgebraicSeries.isolated_bound
+#print axioms Plane.AlgebraicSeries.all_bound
+#print axioms Plane.AlgebraicSeries.asymptotic_bound
+#print axioms Plane.AlgebraicSeries.Guess.polynomial_isolated
+
 /- Cover private lemmas and auxiliaries as well as the named results. -/
 open Lean in
 set_option maxHeartbeats 0 in

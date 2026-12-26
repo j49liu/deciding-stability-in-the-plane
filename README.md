@@ -3,7 +3,8 @@
 Lean 4 companion to Jun Liu’s manuscript *Deciding stability in the plane*.
 The [theorem guide](THEOREMS.md) tracks the paper section by section.
 The proofs cover the explicit families, many of the upper bounds,
-the monodromic polynomial predictor, and the characteristic decisions
+the polynomial predictors, the two-pole classification for rational
+polynomial fields, and the characteristic decisions
 at isolated analytic equilibria. The algorithm for curves of equilibria
 and the analytic finiteness argument in Appendix A remain open here.
 
@@ -41,16 +42,17 @@ and the analytic finiteness argument in Appendix A remain open here.
   local Taylor data. On the monodromic promise it finds the section,
   semidecides failure of the center condition, and relates stability
   to asymptotic stability under time reversal.
-* [The polynomial applications](uniform/Applications.lean) give the
-  revision bound at fixed degree. One predictor works across all degrees
-  when the input supplies only Taylor coefficients. Both results assume
-  an isolated zero without incoming or outgoing characteristic arcs.
+* [The polynomial applications](uniform/Applications.lean) bound the
+  number of revisions at fixed degree for LS and LAS at isolated zeros.
+  The LAS bound also covers nonisolated zeros. One predictor works
+  across all degrees on isolated polynomial germs given by Taylor
+  coefficients alone.
 * [The cycle search](Plane/ProbeUpper.lean) obtains the hyperbolic-cycle
   bounds from rational evaluations and bounds on compact boxes.
 * [The two-pole proof](Plane/PoleRays.lean) gives the geometric
   alternative and the entry test for maximal polynomial flows.
-  [The rational implementation](Plane/PoleRaysUniversal.lean)
-  separates the compact test from the local admissibility problem.
+  [The rational implementation](Plane/PoleDecision.lean) decides class
+  membership and decides GAS under the promise of no periodic orbit.
 * [The oscillator](Plane/OscResults.lean) realizes Π⁰₂-complete global
   asymptotic stability with negative divergence and prescribed common
   finite Taylor data.

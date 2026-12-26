@@ -204,6 +204,14 @@ divides out the graph power and identifies the remaining unit. A finite
 marked path exists exactly when the equilibrium is nonisolated. The
 general algorithm still requires an effective identity test at marks.
 
+[ProjectLocalDecision](Plane/ProjectLocalDecision.lean) decides whether
+a bivariate polynomial with algebraic coefficients is nonzero throughout
+a strip 0 < t < r, 0 ≤ u ≤ 1 for some r > 0. The certificate uses a
+squarefree polynomial with the same zero set. It tests one fiber in
+the first open interval of the projection. A zero along an entire edge
+is checked separately. [ProjectTable](Plane/ProjectTable.lean) derives
+`AlgebraicSeries.table_isolation` for finite algebraic tables.
+
 [ReturnSector](Plane/ReturnSector.lean)
 proves the leaf-sign and strip estimates. [ReturnIndicial](Plane/ReturnIndicial.lean)
 and [ReturnImplicit](Plane/ReturnImplicit.lean) prove the indicial
@@ -285,18 +293,21 @@ proves that, for each d, one primitive recursive predictor works on
 every monodromic table of degree at most d and changes its pair of
 answers at most 1 + B times. The proof obtains B from the upstream
 theorem before the table is chosen. The predictor never queries B.
-[TableBranches](Plane/TableBranches.lean) keeps this same bound when
-preliminary decisions select a branch. In `Uniform.all_tables`, the
-remaining hypotheses are the isolation decision, the two characteristic
-tests at isolated zeros, and the stability decision at nonisolated zeros.
-Those hypotheses are absent from `Uniform.table`.
+[ProjectTable](Plane/ProjectTable.lean) and
+[ProjectTableTests](Plane/ProjectTableTests.lean) derive the preliminary
+decisions at isolated zeros. `Uniform.isolated` gives a computable joint
+predictor with the same revision bound on every isolated table.
+`Uniform.asymptotic` gives the LAS bound on every table, since
+nonisolated zeros fail LAS. The only remaining hypothesis in
+`Uniform.all_tables` is an LS decision on nonisolated inputs.
 
 [PolynomialGerm](Plane/PolynomialGerm.lean) transfers isolated cycles
-between fields agreeing locally. `Uniform.unbounded_degree` gives a
-single predictor for monodromic polynomial germs of arbitrary degree
-when the name supplies only exact algebraic Taylor coefficients.
-Neither the degree nor the disk of agreement is needed. The theorem
-makes no uniform revision claim for that representation.
+between fields agreeing locally. [ProjectPolynomialGerm](Plane/ProjectPolynomialGerm.lean)
+uses both characteristic tests. `Uniform.isolated_germs` gives one
+predictor for isolated polynomial germs of arbitrary degree when the
+name supplies only exact algebraic Taylor coefficients. Neither the
+degree nor the disk of agreement is needed. There is no uniform
+revision claim for that representation.
 
 **Appendix A.** [PassageSystem](Plane/PassageSystem.lean) treats a finite
 chain of deterministic passage equations. [PassageSystemChain](Plane/PassageSystemChain.lean)
@@ -394,10 +405,18 @@ original maximal polynomial flows. The degree is arbitrary.
 [PoleRaysUniversal](Plane/PoleRaysUniversal.lean) covers rational
 polynomials with zero constant term. It gives a compact entry search
 using exact rational evaluations on the Euclidean disk.
-`Evolution.PolynomialChart.Rational.classification` proves the three
-computability implications under one remaining hypothesis, a decision
-procedure for the local admissibility test. This hypothesis includes
-the effective characteristic tests at zero and infinity. The unrestricted
+[PoleProjectSquare](Plane/PoleProjectSquare.lean) and
+[PoleProjectMargin](Plane/PoleProjectMargin.lean) prove a projection
+test for zeros over the entire punctured radial line. The projection
+uses a Bézout identity with the derivative and both endpoints.
+[PoleProjectSound](Plane/PoleProjectSound.lean) proves that real and
+algebraic nonvanishing agree. [PoleDecideData](Plane/PoleDecideData.lean)
+computes the Taylor programs in both charts, including the speed factor.
+[PoleDecideOrbit](Plane/PoleDecideOrbit.lean) identifies the two forbidden
+orientations. [PoleDecision](Plane/PoleDecision.lean) proves
+`Evolution.PolynomialChart.Rational.two_pole` from the rational table
+alone. This includes decidability of GAS in the absence of periodic
+orbits and both relative reductions. The unrestricted
 polynomial GAS problem is open in the manuscript.
 
 [WindingAnnulus](Plane/WindingAnnulus.lean) gives the period-annulus
@@ -516,9 +535,6 @@ formulation in the same file.
 
 Section 7 requires effective operations on equilibrium arms.
 Appendix A still requires the analytic passage models and their
-finiteness theorem. Section 10 needs an effective test for membership
-in the two-pole class, including the programs for both local charts.
-The monodromic polynomial results do not decide whether a given field
-satisfies the promise. The general Noetherian input compiler and several
+finiteness theorem. The general Noetherian input compiler and several
 conversions to derivative names also remain to be checked. The
 unrestricted polynomial GAS problem remains an open question in the manuscript.

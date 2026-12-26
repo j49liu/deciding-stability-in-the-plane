@@ -1,6 +1,8 @@
 import Solution
 import Plane.GerkoConsequences
 import Plane.TableBranches
+import Plane.ProjectTable
+import Plane.ProjectPolynomialGerm
 import Plane.PolynomialGerm
 
 /-! # Applications with the polynomial finiteness theorem supplied by its proof -/
@@ -27,12 +29,29 @@ theorem monodromic (d : ℕ) :
 theorem table (d : ℕ) : ∃ B, AlgebraicSeries.TablePrediction d B :=
   AlgebraicSeries.table_uniform Hilbert16.ODE.degree_uniform d
 
-/-- Given the preliminary geometric decisions, the same bound holds
-over all tables of that degree, including nonisolated equilibria. -/
+/-- The same revision bound covers all isolated equilibria. -/
+theorem isolated (d : ℕ) : ∃ B, AlgebraicSeries.IsolatedTables d B :=
+  AlgebraicSeries.isolated_bound Hilbert16.ODE.degree_uniform d
+
+/-- LAS is covered even when the zero is nonisolated. -/
+theorem asymptotic (d : ℕ) : ∃ B, AlgebraicSeries.AsymptoticTables d B :=
+  AlgebraicSeries.asymptotic_bound Hilbert16.ODE.degree_uniform d
+
+open AlgebraicSeries in
+/-- Only the stability test on the nonisolated branch remains. -/
 theorem all_tables (d : ℕ) :
-    ∃ B, AlgebraicSeries.TableTests d → AlgebraicSeries.AllTables d B := by
-  obtain ⟨B,hB⟩ := table d
-  exact ⟨B,fun T => AlgebraicSeries.all_tables T hB⟩
+    ∃ B, Search.DecidesOn (fun e => ¬ Cycle.Isolated (tableField d e))
+      (fun e => ODE.LS (tableField d e)) → AllTables d B :=
+  all_bound Hilbert16.ODE.degree_uniform d
+
+open AlgebraicSeries AlgebraicSeries.Guess Euler.Net in
+theorem isolated_germs {g : Isolates.Graph} {D : ℕ → Prop} {F : ℕ → ℂ → ℂ}
+    (hg : Isolates.Enumerable g)
+    (h : ∀ e, D e → ∃ A, Untailed g e A (pointField (F e)))
+    (hi : ∀ e, D e → Cycle.Isolated (F e))
+    (hp : ∀ e, D e → PolynomialAtZero (F e)) :
+    Predictions D F :=
+  polynomial_isolated Hilbert16.ODE.degree_uniform hg h hi hp
 
 open AlgebraicSeries AlgebraicSeries.Guess Euler.Net in
 /-- One procedure covers all monodromic polynomial germs, even without
@@ -58,6 +77,9 @@ end Plane.Uniform
 #print axioms Plane.Uniform.predictions
 #print axioms Plane.Uniform.monodromic
 #print axioms Plane.Uniform.table
+#print axioms Plane.Uniform.isolated
+#print axioms Plane.Uniform.asymptotic
+#print axioms Plane.Uniform.isolated_germs
 #print axioms Plane.Uniform.all_tables
 #print axioms Plane.Uniform.unbounded_degree
 #print axioms Plane.Uniform.annulus
@@ -70,6 +92,7 @@ run_cmd do
     throwError "The challenge must not be imported"
   for n in [``Plane.Uniform.predictions, ``Plane.Uniform.annulus,
       ``Plane.Uniform.monodromic, ``Plane.Uniform.table, ``Plane.Uniform.all_tables,
+      ``Plane.Uniform.isolated, ``Plane.Uniform.asymptotic, ``Plane.Uniform.isolated_germs,
       ``Plane.Uniform.unbounded_degree] do
     for dep in ← collectAxioms n do
       unless #[`propext, `Classical.choice, `Quot.sound].contains dep do
