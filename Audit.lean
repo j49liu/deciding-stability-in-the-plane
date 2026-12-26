@@ -623,6 +623,34 @@ import Plane
 #print axioms Plane.Sector.instability
 #print axioms Plane.Sector.stable
 
+#print axioms Plane.Chain.Represents.pick_grid
+#print axioms Plane.Chain.Represents.pick_exists
+#print axioms Plane.Chain.Represents.pick
+#print axioms Plane.Branch.side_decides
+#print axioms Plane.Branch.Chart.query
+#print axioms Plane.Branch.queryTest_re
+#print axioms Plane.Chain.markQuery_iff
+#print axioms Plane.Chain.markQuery_re
+#print axioms Plane.Chain.System.queryAnswer_iff
+#print axioms Plane.Chain.queryAnswer_re
+#print axioms Plane.Chain.query_decision
+#print axioms Plane.Chain.query_decidesOn
+#print axioms Plane.Sector.first_along
+#print axioms Plane.Sector.transverse_coordinates
+#print axioms Plane.Sector.transverse_factor
+#print axioms Plane.Sector.point_test
+#print axioms Plane.Sector.jet_test
+#print axioms Plane.Sector.jet_iff
+#print axioms Plane.Chain.System.pad
+#print axioms Plane.Chain.jetTerm_correct
+#print axioms Plane.Chain.matrixTerm_correct
+#print axioms Plane.Chain.Arm.code_pr
+#print axioms Plane.Chain.Arm.code_iff
+#print axioms Plane.Chain.Input.armAnswer_iff
+#print axioms Plane.Chain.arm_test
+#print axioms Plane.Chain.nonisolated_decision_iff
+#print axioms Plane.Chain.ls_decision_iff
+
 /- Cover private lemmas and auxiliaries as well as the named results. -/
 open Lean in
 set_option maxHeartbeats 0 in

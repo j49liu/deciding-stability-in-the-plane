@@ -397,8 +397,30 @@ arbitrarily close to zero at which both properties hold.
    expressed by testing every local analytic equation of the zero set.
 2. Points with strictly positive radial velocity accumulate there.
 
-This criterion refers only to the given field. It is geometric and
-does not itself supply an algorithm.
+[ArmJetTest](Plane/ArmJetTest.lean) reduces this condition to a finite
+list of sign and equality tests. Pick a direction v = (1,s) with s a
+nonnegative integer in which the derivative of some order m is
+nonzero at the origin. At a nearby punctured equilibrium z let k be
+the first nonvanishing order in direction v, with W its kth derivative.
+Then 1 ≤ k ≤ m. On sufficiently short punctured arms the two tests are
+
+1. The derivative of the (k−1)st directional derivative, applied to W,
+   is zero.
+2. Either k is odd or the inner product of z and W is positive.
+
+[BranchQuery](Plane/BranchQuery.lean) tests a disjunction of conjunctions
+of polynomial equalities and strict inequalities in the chain variables
+on both sides of an implicit graph. [ArmQuery](Plane/ArmQuery.lean)
+proves `Chain.query_decision` for a nonzero germ. It decides whether
+such a formula holds at some zeros arbitrarily close to the origin,
+excluding the origin. The same program works for every chain and query.
+
+[ArmDecision](Plane/ArmDecision.lean) proves `Chain.arm_test` for every
+valid finite chain, including the zero germ. It finds the direction and
+order, compiles the tests and runs the query. By `Chain.ls_decision_iff`,
+two decisions suffice for LS and are also necessary. They are LS at
+monodromic inputs and outgoing characteristics at nonisolated inputs
+where the boundary test is negative.
 
 **Theorem 8.1, Lemmas 8.2–8.3 and Corollary 8.4.**
 [Incoming](Plane/Incoming.lean) treats an isolated analytic equilibrium
@@ -706,9 +728,10 @@ formulation in the same file.
 
 ## What a complete verification would still require
 
-Section 7 still needs an effective test of the departures at
-nonisolated equilibria. The analytic factorization, sector lemma,
-isolation and individual graph tests are proved. Appendix A needs the
+Section 7 still needs an effective test for outgoing characteristics
+at nonisolated equilibria when the boundary obstruction is absent.
+The analytic factorization, sector lemma and boundary decision are proved.
+Appendix A needs the
 geometric construction of the coded passage equations. The four smooth examples have uniform
 derivative tables, and Lemma 4.2 has explicit constants for arithmetic
 and sine expressions with bounded reciprocals. The unrestricted polynomial GAS problem remains an open question in the manuscript.

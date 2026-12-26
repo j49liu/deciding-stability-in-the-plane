@@ -6,9 +6,10 @@ The proofs cover the explicit families, many of the upper bounds,
 the polynomial predictors, the two-pole classification for rational
 polynomial fields, and the characteristic decisions
 at isolated analytic equilibria. For finite Noetherian chains the proofs
-also decide isolation and monodromy. Two steps still need work.
-Section 7 needs an algorithm for Lyapunov stability at nonisolated
-zeros. Appendix A needs the construction of the local transition
+also decide isolation, monodromy and the obstruction from invariant
+equilibrium curves. Section 7 still needs a decision for outgoing
+characteristics in the complementary sectors at nonisolated zeros.
+Appendix A needs the construction of the local transition
 equations for arbitrary analytic germs.
 
 ## Where to start
@@ -52,7 +53,9 @@ equations for arbitrary analytic germs.
   by an orbit in a sector or on an invariant boundary. [An example](Plane/SectorExample.lean)
   shows why boundary orbits matter. [The test in the original field](Plane/SectorField.lean)
   uses outgoing characteristics and a tangency and radial sign condition
-  on accumulating equilibria.
+  on accumulating equilibria. [The boundary algorithm](Plane/ArmDecision.lean)
+  decides the sign and tangency condition by reducing it to a finite
+  [query on the zero set](Plane/ArmQuery.lean).
 * [The prediction theorem](Plane/Changes.lean) gives Taylor programs for
   polynomial fields whose stability admits convergent computable
   predictions with no computable bound on the number of revisions.

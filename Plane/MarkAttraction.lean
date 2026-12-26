@@ -15,7 +15,7 @@ open AlgebraicSeries Search Euler.Net Filter Topology
 
 variable {D P Q : ℕ → Prop} {V : ℕ → ℂ → ℂ}
 
-private theorem by_decision (hp : DecidesOn D P)
+theorem by_decision (hp : DecidesOn D P)
     (hy : DecidesOn (fun e => D e ∧ P e) Q)
     (hn : DecidesOn (fun e => D e ∧ ¬ P e) Q) : DecidesOn D Q := by
   obtain ⟨s,hs,hs'⟩ := hp
@@ -29,10 +29,10 @@ private theorem by_decision (hp : DecidesOn D P)
   · simpa [Rates.bit,h] using hy' e ⟨he,h⟩
   · simpa [Rates.bit,h] using hn' e ⟨he,h⟩
 
-private theorem negative (h : ∀ e, D e → ¬P e) : DecidesOn D P := by
+theorem negative (h : ∀ e, D e → ¬P e) : DecidesOn D P := by
   exact ⟨_,(Computable.const (0:ℕ)).partrec,fun e he => by simp [Rates.bit,h e he]⟩
 
-private theorem restrict_decision {D' : ℕ → Prop} (h : DecidesOn D P)
+theorem restrict_decision {D' : ℕ → Prop} (h : DecidesOn D P)
     (hd : ∀ e, D' e → D e) : DecidesOn D' P := by
   obtain ⟨s,hs,he⟩ := h
   exact ⟨s,hs,fun e h => he e (hd e h)⟩
