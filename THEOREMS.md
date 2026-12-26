@@ -120,8 +120,39 @@ constructs the analytic nullcline by local inversion and proves its
 uniqueness as a germ. The tests `Departure.single_iff` and
 [`Departure.Corner.corner_iff`](Plane/DepartureCornerIff.lean) characterize
 departure in the singular charts. They include both signs of the
-transverse eigenvalue. The construction of the finite resolution tree
-and the transfer of the tests through that tree are still missing.
+transverse eigenvalue.
+
+[BlowupJetChain](Plane/BlowupJetChain.lean) computes the transformed
+Taylor programs under iterated substitution, multiplication by the
+adjugate, and maximal exceptional division. [BlowupAnalytic](Plane/BlowupAnalytic.lean)
+proves convergence across the new exceptional axis and the derivative
+identity. [BlowupRoots](Plane/BlowupRoots.lean) certifies a complete list
+of roots by testing a polynomial identity on a finite grid.
+[BlowupJetChild](Plane/BlowupJetChild.lean) includes the rational-ratio
+test in the paper.
+
+The [termination proof](Plane/FoliateReduce.lean) works over the reals
+and stops when the departure lemmas apply. At a singular endpoint
+the incident axes are invariant and at least one eigenvalue is nonzero.
+This permits a positive rational ratio. The [rank](Plane/FoliateRank.lean)
+counts orders of contact along the exceptional axes. At a minimum
+rank any failure must persist away from corners, where the real growth
+bound and the branch label give a further descent. [FoliateEffective](Plane/FoliateEffective.lean)
+proves a uniform enumerable test for a depth bound on the entire tree
+from algebraic Taylor data. Every isolated singularity has an accepted
+bound. This proves the weaker reduction sufficient for the departure
+lemmas. It leaves open formal verification of the stronger normal form
+quoted in Lemma 6.3.
+
+[BlowupLiftAngle](Plane/BlowupLiftAngle.lean) proves the bounded-angle
+lemma. [BlowupLiftResult](Plane/BlowupLiftResult.lean) treats both
+directions of the trajectory correspondence, including divergence of the
+original clock. [FoliateLiftRegion](Plane/FoliateLiftRegion.lean) transfers
+signed sides and quadrants through a step. [FoliateLiftTerminal](Plane/FoliateLiftTerminal.lean)
+proves the endpoint criterion at every terminal point, regular or singular.
+[BlowupLiftNonoscillation](Plane/BlowupLiftNonoscillation.lean) also proves
+that every analytic scalar observable is eventually constant or strictly
+monotone along a directed arc.
 
 Second, [ChordOrder](Plane/ChordOrder.lean) proves that successive
 crossings of a transverse segment by a simple orbit occur in order.
@@ -144,7 +175,21 @@ trajectory for every parameter a. Stability holds exactly for nonzero a.
 The proof excludes partial recursive solvers required to halt only on
 valid coefficient names, for LS, LAS, and GAS.
 
-**Theorem 7.1 and Lemmas 7.2–7.3.** [ReturnSector](Plane/ReturnSector.lean)
+**Theorem 7.1 and Lemmas 7.2–7.3.**
+[ResolveTree](Plane/ResolveTree.lean) bounds the depth of resolution of an
+isolated zero by 1 + m(N − m), where m is the multiplicity and N is a
+growth exponent. [ResolveCompact](Plane/ResolveCompact.lean) proves
+the converse by compactness and gives a second isolation semidecision.
+[ResolveArms](Plane/ResolveArms.lean) proves finite resolution for an
+arbitrary nonzero convergent pair, including curves of zeros.
+At a persistent branch [ResolvePersist](Plane/ResolvePersist.lean)
+proves vanishing of the lower vertical derivatives along a single
+analytic center. [ResolveCenterMark](Plane/ResolveCenterMark.lean)
+divides out the graph power and identifies the remaining unit. A finite
+marked path exists exactly when the equilibrium is nonisolated. The
+general algorithm still requires an effective identity test at marks.
+
+[ReturnSector](Plane/ReturnSector.lean)
 proves the leaf-sign and strip estimates. [ReturnIndicial](Plane/ReturnIndicial.lean)
 and [ReturnImplicit](Plane/ReturnImplicit.lean) prove the indicial
 polynomial and the finite identity test under the graph hypotheses.
@@ -455,11 +500,11 @@ formulation in the same file.
 
 ## What a complete verification would still require
 
-The largest gaps are the finite resolution tree and the transport of
-the local tests in Section 6, the construction and effective analysis
-of the equilibrium arms in Section 7, and the analytic passage models
-and their finiteness theorem in Appendix A. These gaps affect the general
-local decisions and the test for the two-pole class in Section 10.
+The remaining local tasks include assembling the characteristic decision
+from the terminal signs and the finite tree, and computing with equilibrium
+arms in Section 7. Appendix A still requires the analytic passage models
+and their finiteness theorem. These gaps affect the general local decisions
+and the test for the two-pole class in Section 10.
 The monodromic polynomial results do not decide whether a given field
 satisfies the promise. The general Noetherian input compiler and several
 conversions to derivative names also remain to be checked. The

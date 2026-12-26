@@ -338,6 +338,44 @@ import Plane
 
 #print axioms Plane.AlgebraicSeries.all_tables
 
+#print axioms Plane.BlowupJet.iterated
+#print axioms Plane.BlowupJet.directed_lift
+#print axioms Plane.BlowupJet.maximal_lift
+#print axioms Plane.BlowupJet.Leading.branch
+#print axioms Plane.BlowupJet.Axis.cover_exists
+#print axioms Plane.BlowupJet.Axis.cover_re
+#print axioms Plane.BlowupJet.Axis.Cover.spec
+#print axioms Plane.BlowupJet.Eigen.child_adapted
+#print axioms Plane.BlowupJet.Eigen.decidable_irrational
+#print axioms Plane.BlowupRoots.exists_test
+#print axioms Plane.BlowupRoots.test.roots
+#print axioms Plane.Resolve.Order.decrease
+#print axioms Plane.Resolve.height
+#print axioms Plane.Resolve.principalize
+#print axioms Plane.Resolve.effective_iff
+#print axioms Plane.Resolve.Expansion.center_curve
+#print axioms Plane.Resolve.Mark.factor
+#print axioms Plane.Resolve.Mark.graph
+#print axioms Plane.Resolve.resolve
+#print axioms Plane.Resolve.resolve_detect
+#print axioms Plane.Foliate.Step.alone
+#print axioms Plane.Foliate.Step.bound
+#print axioms Plane.Foliate.new_contact
+#print axioms Plane.Foliate.retained_contact
+#print axioms Plane.Foliate.child_not_radial
+#print axioms Plane.Foliate.reduction
+#print axioms Plane.Foliate.resolve
+#print axioms Plane.Foliate.finite_slopes
+#print axioms Plane.Foliate.terminal_next
+#print axioms Plane.Foliate.effective
+#print axioms Plane.BlowupLift.Arc.bounded_angle
+#print axioms Plane.BlowupLift.characteristic_lift
+#print axioms Plane.BlowupLift.Taylor.of_analytic
+#print axioms Plane.BlowupLift.Arc.observable_monotone
+#print axioms Plane.Foliate.root_step
+#print axioms Plane.Foliate.region_step
+#print axioms Plane.Foliate.incoming_terminal
+
 /- Cover private lemmas and auxiliaries as well as the named results. -/
 open Lean in
 set_option maxHeartbeats 0 in

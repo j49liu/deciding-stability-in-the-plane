@@ -2,10 +2,11 @@
 
 Lean 4 companion to Jun Liu’s manuscript *Deciding stability in the plane*.
 The [theorem guide](THEOREMS.md) tracks the paper section by section.
-The proofs cover the explicit families, many of the upper bounds, and
-the monodromic polynomial predictor. The main remaining gaps concern
-effective resolution of singularities, curves of equilibria, and the
-general analytic finiteness argument in Appendix A.
+The proofs cover the explicit families, many of the upper bounds,
+the monodromic polynomial predictor, and finite real reduction at
+an isolated singularity. Open verification tasks include the full
+characteristic decision, the algorithm for curves of equilibria,
+and the analytic finiteness argument in Appendix A.
 
 ## Where to start
 
@@ -19,6 +20,11 @@ general analytic finiteness argument in Appendix A.
 * [Inverse-square interpolation](Plane/PunctureField.lean) gives
   Π⁰₃-complete Lyapunov stability and Σ⁰₃-complete local asymptotic
   stability. The two families have the same Taylor series at zero.
+* [Real reduction](Plane/FoliateEffective.lean) searches for a depth
+  bound for point blow-ups from algebraic Taylor programs. The
+  [termination proof](Plane/FoliateReduce.lean) uses axis contacts and
+  a real growth inequality. [Resolution of zeros](Plane/ResolveArms.lean)
+  also treats convergent pairs with nonisolated zeros.
 * [The prediction theorem](Plane/Changes.lean) gives Taylor programs for
   polynomial fields whose stability admits convergent computable
   predictions with no computable bound on the number of revisions.
