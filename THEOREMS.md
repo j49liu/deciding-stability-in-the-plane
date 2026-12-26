@@ -86,9 +86,13 @@ proves flatness by differentiating in inverted coordinates.
 passage to every compact set. [Majorant](Plane/Majorant.lean) makes the
 exponent in the analytic estimates uniform over every parameter, radius
 and evaluation point. [ApproxDamp](Plane/ApproxDamp.lean) proves
-`Approx.pole_uniform` for both Cartesian components. The proof fixes
-the exponent for the chosen family before taking the parameter as input.
-It does not compute optimal constants from arbitrary analytic data.
+`Approx.pole_uniform` for both Cartesian components. For Lemma 4.2,
+[RadiusEffective](Plane/RadiusEffective.lean) gives one explicit radius
+for all subexpressions. Suppose the constants, coordinates and reciprocals
+are bounded by C Uᵈ, where C is a natural number and U ≥ 1. For depth n
+put k = (d+1)4ⁿ and u = (C+2)U. On the ball of radius 1/uᵏ⁺² the variation
+is at most 1/4 and the derivative norm is bounded by u²ᵏ⁺⁶. The integer
+parameters are primitive recursive in C, d and n.
 
 **Computing every mixed derivative.** [Approx](Plane/Approx.lean)
 uses a word of coordinate directions. [ApproxMVT](Plane/ApproxMVT.lean)
@@ -617,7 +621,6 @@ formulation in the same file.
 Section 7 requires a proof of the sector criterion and the resulting
 LS decision at nonisolated equilibria. The isolation and individual
 graph tests are proved. Appendix A requires the analytic passage models
-and their finiteness theorem. The smooth examples now have uniform
-derivative tables. The general extraction of analytic constants in
-Lemma 4.2 for arbitrary expressions is separate from these examples.
-The unrestricted polynomial GAS problem remains an open question in the manuscript.
+and their finiteness theorem. The four smooth examples have uniform
+derivative tables, and Lemma 4.2 has explicit constants for arithmetic
+and sine expressions with bounded reciprocals. The unrestricted polynomial GAS problem remains an open question in the manuscript.

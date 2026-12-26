@@ -556,6 +556,11 @@ import Plane.QuinticNames
 import Plane.QuinticOrbit
 import Plane.QuinticStability
 import Plane.Radial
+import Plane.RadiusBall
+import Plane.RadiusCertificate
+import Plane.RadiusEffective
+import Plane.RadiusFormula
+import Plane.RadiusRule
 import Plane.Rational
 import Plane.RayBarrier
 import Plane.RayGraph

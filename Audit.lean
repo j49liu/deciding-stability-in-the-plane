@@ -513,6 +513,12 @@ import Plane
 #print axioms Plane.Puncture.field_uniform
 #print axioms Plane.Puncture.neg_field_uniform
 
+#print axioms Plane.RadiusRule.Control.inv
+#print axioms Plane.RadiusRule.Control.ball
+#print axioms Plane.RadiusRule.Expr.control
+#print axioms Plane.RadiusRule.small_disk
+#print axioms Plane.RadiusRule.constants_pr
+
 /- Cover private lemmas and auxiliaries as well as the named results. -/
 open Lean in
 set_option maxHeartbeats 0 in
