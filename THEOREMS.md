@@ -22,18 +22,29 @@ the linked files specify all quantifiers and hypotheses.
 * The explicit lower bounds use families indexed by natural numbers. Lean
   checks the corresponding predicates on those indices. It also checks
   specific program representations, including the sine syntax and rational
-  Taylor coefficient and tail queries. The project does not implement a
-  general compiler from every field description in the paper to validated
-  flow computations.
+  Taylor coefficient and tail queries. The uniform upper bounds below use rational approximations and
+  local Lipschitz and speed bounds. Each theorem states which operations
+  on the original syntax are supplied by the proof.
 
 ## Sections 2 through 5
 
 **Theorem 2.1.** [Flow](Plane/Flow.lean) proves the compact tests
 `Evolution.ls_iff`, `las_iff` and `gas_iff`. [Upper](Plane/Upper.lean)
 uses them to derive the Π⁰₃, Σ⁰₃ and Π⁰₂ bounds for LS, LAS and GAS.
-The `Observations` structure requires enumerable strict violations and
-finite-time entry tests with their correctness on valid inputs. Constructing
-these enumerators from general effective field names remains open in Lean.
+[Euler](Plane/Euler.lean) proves an Euler error estimate, existence up
+to the certified time, and the converse estimate on a compact tube.
+[MeshCorrect](Plane/MeshCorrect.lean) and [MeshRE](Plane/MeshRE.lean)
+construct the three enumerators in `Observations`. They cover partial
+flows, including initial points where a later escape may occur.
+
+[NetUpper](Plane/NetUpper.lean) proves `Euler.Net.planar_upper` for locally
+Lipschitz fields with an equilibrium at zero. The input routines in
+[NetRoutines](Plane/NetRoutines.lean) provide a rational approximation at
+each rational point and a speed and Lipschitz bound on each integer box.
+These can be partial programs outside the promise. The grid uses the
+maximum norm. [NetSineUpper](Plane/NetSineUpper.lean) discharges the
+computational hypotheses for every fixed pair of parameterized sine
+formulas. The separate Taylor result is described under Theorem 9.1.
 
 **Theorem 3.1 and Lemmas 3.2–3.4.** [ScoreFamily](Plane/ScoreFamily.lean)
 proves `Escape.escape_theorem`. Inspect `Escape.EscapeFamily` for the joint
@@ -45,14 +56,22 @@ uniform test disks, and Π⁰₂-completeness of GAS. The construction uses
 The sup norm on the two real coordinates gives test squares containing
 the Euclidean test disks of the same radius.
 
-**Proposition 3.5 and Theorem 3.6.** [ScoreBasin](Plane/ScoreBasin.lean)
-proves hardness on the full integer ray, c.e.-completeness on the designated
-sequence of heights, and equivalence to reaching a fixed small target.
-[ScoreDistance](Plane/ScoreDistance.lean) gives quantitative separation and
-finite-query recovery of the halting predicate from distances to the basin,
-its complement, and its frontier. These are lower bounds. The general
-monotonicity and degree bound of Proposition 3.5, the c.e. upper bound on
-the full ray, and the distance oracle upper bounds remain unverified.
+**Proposition 3.5.** [RayPolynomial](Plane/RayPolynomial.lean) proves
+`Ray.c1_ray` and `Ray.polynomial_ray` from tangency to the axes, strict
+downward drift, and local asymptotic stability. The horizontal sections
+are initial intervals. A degree bound d on the horizontal component gives
+at most d + 1 successive monotone intervals on a vertical ray and eventual
+constancy. The proof allows finite escape.
+
+**Theorem 3.6.** [DistanceResult](Plane/DistanceResult.lean) proves
+`Distance.fixed_field` for one entire field. Basin membership and entry
+into the target are c.e.-complete on the full integer ray. [Translate](Plane/Translate.lean)
+proves the translated closed-ball test. [DistanceOracle](Plane/DistanceOracle.lean)
+and [DistanceUpper](Plane/DistanceUpper.lean) construct the halting-oracle
+algorithms and give a precision bound for real arguments. [DistanceLower](Plane/DistanceLower.lean)
+recovers the halting predicate from any distance name for the basin, its
+complement, or its frontier. The frontier program queries 192,001 points.
+Distances and target balls use the maximum norm in the two coordinates.
 
 **Theorem 4.1 and Lemmas 4.2–4.3.** [PoleGevrey](Plane/PoleGevrey.lean)
 proves `Pole.inversion_full` for the speed exp(1 − exp(‖z‖²)).
@@ -68,13 +87,16 @@ passage to every compact set. The bounds apply to these formulas. The
 general claim about extracting all constants algorithmically in Lemma 4.2
 is not formalized.
 
-**Theorem 5.1.** The elementary angular cutoff has a conditional proof in
-[ReturnCutoff](Plane/ReturnCutoff.lean) and
-[ReturnCompleteness](Plane/ReturnCompleteness.lean). The score and the
-one-turn sign and fixed-point arguments are proved. The reductions assume
-a return section and solutions of the indicated polar equation realizing it.
-The full construction and regularity proof for this specific elementary
-cutoff remain to be formalized.
+**Theorem 5.1.** [GateResult](Plane/GateResult.lean) proves
+`Gate.elementary` for the Cartesian fields with the elementary angular
+cutoff. [Patch](Plane/Patch.lean) and [GateSmooth](Plane/GateSmooth.lean)
+give a smooth extension across the inactive set with compact Gevrey
+bounds at every order above one. Both fields have the full Taylor series
+of rotation. [CutoffDynamics](Plane/CutoffDynamics.lean) proves global
+existence, the sole equilibrium, monotonicity, the first return, and the
+classification of periodic trajectories. At a missing label the quotient
+of the displacement by the squared radial offset has a nonzero limit.
+The proof of multiplicity does not need a cubic remainder estimate.
 
 **Lemma 5.2 and Corollary 5.3.** [JetProgram](Plane/JetProgram.lean)
 proves the exact coefficient and tail properties of the entire function
@@ -92,48 +114,111 @@ inverse-fourth-power variant.
 
 ## Sections 6 through 8 and Appendix A
 
-These sections contain the largest gaps. In particular, an application
-of the conditional local results to a rational polynomial input needs a
-proof that the required data can be computed from its coefficients.
+**Theorems 6.2 and 6.8 and Lemmas 6.3–6.7.** Two different steps enter
+the proof. First, [DepartureImplicit](Plane/DepartureImplicit.lean)
+constructs the analytic nullcline by local inversion and proves its
+uniqueness as a germ. The tests `Departure.single_iff` and
+[`Departure.Corner.corner_iff`](Plane/DepartureCornerIff.lean) characterize
+departure in the singular charts. They include both signs of the
+transverse eigenvalue. The construction of the finite resolution tree
+and the transfer of the tests through that tree are still missing.
 
-**Theorems 6.2 and 6.8 and Lemmas 6.3–6.7.** [FlowLocal](Plane/FlowLocal.lean)
-and [FlowDirections](Plane/FlowDirections.lean) give the homoclinic
-obstruction, a limiting-direction test from ray crossings, and the
-criterion `Reverses.ls_iff_no_outgoing`. The hypotheses include ordered
-sections and a ray condition on the relevant orbits. [ReturnStrip](Plane/ReturnStrip.lean)
-proves the necessary sign in a singular departure test. The effective
-resolution algorithm, the full departure criterion, the Jordan curve and
-first backward crossing arguments, and their assembly into the decision
-procedure are missing. Example 6.9 has no corresponding proof yet.
+Second, [ChordOrder](Plane/ChordOrder.lean) proves that successive
+crossings of a transverse segment by a simple orbit occur in order.
+The proof lifts the arguments of secants on the convex domain of pairs
+of distinct ordered times. [LoopRaysAnalytic](Plane/LoopRaysAnalytic.lean)
+uses the crossing law and the analytic transverse component to control
+the limiting rays of a homoclinic orbit.
+[LocalAttraction](Plane/LocalAttraction.lean) proves the first backward
+semiorbit lemma and `Transverse.local_attraction` for the original
+locally Lipschitz field, with analyticity only at zero. Local attraction
+implies that LS and LAS coincide and are equivalent to absence of an
+outgoing characteristic trajectory. No completeness or global isolation
+hypothesis is needed. Decidability still requires the effective part
+of Theorem 6.2.
+
+**Example 6.9.** [Quintic](Plane/Quintic.lean) proves
+`Quintic.coefficient_example` with both degree-five coefficient lists
+given by programs. The origin is the sole zero and attracts every
+trajectory for every parameter a. Stability holds exactly for nonzero a.
+The proof excludes partial recursive solvers required to halt only on
+valid coefficient names, for LS, LAS, and GAS.
 
 **Theorem 7.1 and Lemmas 7.2–7.3.** [ReturnSector](Plane/ReturnSector.lean)
 proves the leaf-sign and strip estimates. [ReturnIndicial](Plane/ReturnIndicial.lean)
 and [ReturnImplicit](Plane/ReturnImplicit.lean) prove the indicial
 polynomial and the finite identity test under the graph hypotheses.
 [Isolation](Plane/Isolation.lean) proves c.e.-completeness of isolation
-on one family of polynomial Taylor programs. A general isolation
-semidecision, construction of analytic arms, and the nonisolated
-stability algorithms are missing.
+on one family of polynomial Taylor programs. [Isolates](Plane/Isolates.lean) gives the finite jet criterion for
+isolation. [Growth](Plane/Growth.lean) proves the required planar
+Łojasiewicz inequality. The proof minimizes the sum of two squares
+on each side of a small square. Weierstrass preparation and a
+companion matrix give the power bound for nonzero critical values.
+`Isolates.isolation_of_rcf` requires enumerable coefficient graphs
+and the finite real algebraic decision procedure. [IsolatesOracle](Plane/IsolatesOracle.lean) proves that
+the value and bounds interface sufficient for Theorem 2.1 cannot
+semidecide isolation even for quadratic polynomials. Construction of
+analytic arms and a full decision procedure for nonisolated equilibria
+remain open in this project.
 
 **Theorem 8.1, Lemmas 8.2–8.3 and Corollary 8.4.**
-[ReturnFlow](Plane/ReturnFlow.lean) transfers the one-dimensional return
-criteria to a flow satisfying `Return.Section`. [ReturnCases](Plane/ReturnCases.lean)
-and [ReturnSigns](Plane/ReturnSigns.lean) treat identity, strict displacement
-and isolated zeros. [ReturnPredict](Plane/ReturnPredict.lean) gives a
-computable predictor from enumerable signs and the stated section and
-nonaccumulation data. [ReturnCycles](Plane/ReturnCycles.lean) relates
-isolated fixed points to distinct periodic orbits.
-[ReturnHilbert](Plane/ReturnHilbert.lean) proves that the pair of answers
-changes at most once plus the number of limit cycles under the hypotheses
-of `Return.Predictor.bounded_predictions`. A degree-dependent bound can be
-substituted if available. This does not establish such a bound.
-The general first-return interval construction, effective characteristic
-tests, and the nonaccumulation argument of Proposition A.1 remain missing.
+[Incoming](Plane/Incoming.lean) treats an isolated analytic equilibrium
+with a nonconstant incoming semiorbit. In this case LS and LAS
+coincide. Both hold exactly when there is no outgoing characteristic
+trajectory. Analyticity and isolation are local assumptions.
 
-**Proposition 8.6.** [ReturnRotation](Plane/ReturnRotation.lean) derives
-the two semidecisions from an analytic displacement and tests for the
-first nonzero coefficient. Deriving those tests from the given input
-language and completing the center reductions remain open.
+[ReturnFlow](Plane/ReturnFlow.lean) transfers the return criteria to
+the flow. [HitAnalytic](Plane/HitAnalytic.lean) proves that the first
+return time and radius are analytic on an open interval of transverse
+first hits. [SlitComplete](Plane/SlitComplete.lean) verifies that the
+return projects a neighborhood onto any prescribed open interval
+around a fixed point. [SlitDetect](Plane/SlitDetect.lean) enumerates
+strict displacements using the field oracle. The certificate separately
+checks departure, avoidance of the closed ray, and arrival. This
+prevents a later crossing from masquerading as a first return.
+
+[SlitResult](Plane/SlitResult.lean) gives the center semidecision
+and LS and LAS predictors. Here a center means LS and a punctured
+neighborhood of periodic points. The input includes the direction
+and radius of a valid interval. The center test does not require a
+finiteness hypothesis. [ReturnLocal](Plane/ReturnLocal.lean) proves
+that a neighborhood free of whole isolated cycles suffices for the
+analytic predictor. This is the local nonaccumulation statement of
+Appendix A, which still requires a proof for arbitrary analytic germs.
+
+[ReturnHilbert](Plane/ReturnHilbert.lean) injects switches of strict
+sign into distinct periodic orbits. [GerkoSection](Plane/GerkoSection.lean)
+shows that these orbits are nonstationary, even with other equilibria
+allowed. [GerkoConsequences](Plane/GerkoConsequences.lean) proves the
+degree bound for the number of revisions from `Hilbert16.ODE.Uniform`.
+The bound is chosen before the family and the section. It is never
+used in the computation. `Slit.Input.polynomial_predictions` constructs
+the tests from a field oracle and the given return interval.
+
+**Proposition 8.6.** [RotationExtension](Plane/RotationExtension.lean)
+and [RotationSection](Plane/RotationSection.lean) construct the analytic
+return for a locally Lipschitz field with analytic germ and linear part J.
+[Center](Plane/Center.lean) proves that two queries to either stability
+predicate detect a center in a family with computable reflected reversal.
+
+The formal proof computes focal quantities via homogeneous Lyapunov
+polynomials. [FocalSolve](Plane/FocalSolve.lean) solves the homogeneous
+equation at each order. [FocalRecursion](Plane/FocalRecursion.lean)
+and [FocalLimit](Plane/FocalLimit.lean) prove that the first surviving
+coefficient of the displacement is π times the corresponding focal
+quantity. [FocalSigns](Plane/FocalSigns.lean) gives the strict alternatives,
+the center criterion and a nonuniform finite cutoff over a Noetherian
+coefficient algebra. [FocalSearch](Plane/FocalSearch.lean) proves both
+semidecisions from exact homogeneous jet names by enumerating finite
+certificates. [FocalDecision](Plane/FocalDecision.lean) gives the oracle
+equivalences. [FocalRational](Plane/FocalRational.lean) implements rational
+coefficients. [FocalAlgebraic](Plane/FocalAlgebraic.lean) implements
+arithmetic and comparisons for all real algebraic numbers, using
+isolating intervals and primitive-element certificates.
+[FocalDegree](Plane/FocalDegree.lean) specializes the cutoff to
+polynomials. [FocalFinite](Plane/FocalFinite.lean) gives decisions
+for the center, LS and LAS at each fixed degree with linear part J.
+The proof supplies no computable function of the degree.
 
 ## Sections 9 and 10
 
@@ -142,8 +227,16 @@ and c.e.-complete LAS on the sparse families with linear part J.
 [LocalProgram](Plane/LocalProgram.lean) and [Binomial](Plane/Binomial.lean)
 give rational coefficient queries and absolute tail bounds for the
 homogeneous blocks. The one-circle construction below supplies the
-Π⁰₂ lower bound for GAS. The upper bounds for the entire input class
-depend on the procedures described in Sections 2 and 8.
+Π⁰₂ lower bound for GAS. [SeriesOracle](Plane/SeriesOracle.lean) derives the three general
+bounds of Theorem 2.1 from individual coefficient approximations and
+absolute tail estimates. [SeriesOracleExact](Plane/SeriesOracleExact.lean)
+proves the Π⁰₂ GAS upper bound for exact rational Taylor programs using
+multi-indices and total-degree tail bounds.
+[SeriesOracleComplete](Plane/SeriesOracleComplete.lean) proves
+`Euler.Net.Series.gas_complete` on the promise domain of pairs of
+program indices. The proof translates both variants of the one-circle
+construction into these names. The general LS and LAS bounds for
+analytic singularities still require the missing local tests.
 
 **Proposition 9.2.** [Changes](Plane/Changes.lean) proves both
 `Horizontal.computable_prediction` and `Horizontal.no_revision_bound`.
@@ -157,22 +250,39 @@ actual rotating solutions. [Circle](Plane/Circle.lean) proves monotonicity
 and the basin inclusion. [Complete](Plane/Complete.lean) proves
 two-sided existence. [ExtraCircle](Plane/ExtraCircle.lean) proves
 c.e.-completeness of the family with a fixed inner basin radius 1/2
-and outer entry radius 2. The optional modification giving a common
-computable global Lipschitz constant is absent.
+and outer entry radius 2. [Uniform](Plane/Uniform.lean) proves the optional strengthening
+with a common integer Lipschitz bound of 3 · 4⁴⁰⁰ + 1. Gaussian damping
+preserves the classification. The proof includes the signed coefficient
+and tail programs, semistability, and the exact basin on negative inputs.
 
 **Theorem 10.1, Lemma 10.2, Corollary 10.3 and Proposition 10.4.**
 [FlowChart](Plane/FlowChart.lean) gives the chart formulas and their
-analyticity. [FlowSection](Plane/FlowSection.lean) and
-[FlowPoles](Plane/FlowPoles.lean) derive the two-pole alternative under
-geometric hypotheses. [Orientation](Plane/Orientation.lean) proves the
-promised algorithm, the two oracle reductions, and the decomposition of
-negative instances from `Orientation.Data`. The data include a computable
-class test, reversal, no circuits, ordered sections, and an enumerable
-entry test. [FlowAnnulus](Plane/FlowAnnulus.lean) gives the annulus
-argument under separation and finiteness hypotheses. The missing steps
-include producing these data from rational polynomial syntax and
-constructing the general crossing-certificate search. Unrestricted
-polynomial GAS remains an open problem in the paper too.
+analyticity. [PoleRaysClock](Plane/PoleRaysClock.lean) proves preservation
+of orbits and GAS under the change of speed.
+[PoleRaysAnalytic](Plane/PoleRaysAnalytic.lean) establishes the ray tests,
+including opposite connections via a chart avoiding the crossing points.
+[PoleRays](Plane/PoleRays.lean) proves the two-pole alternative, the
+equivalence with GAS for one orientation and the entry criterion for the
+original maximal polynomial flows. The degree is arbitrary.
+
+[PoleRaysUniversal](Plane/PoleRaysUniversal.lean) covers rational
+polynomials with zero constant term. It gives a compact entry search
+using exact rational evaluations on the Euclidean disk.
+`Evolution.PolynomialChart.Rational.classification` proves the three
+computability implications under one remaining hypothesis, a decision
+procedure for the local admissibility test. This hypothesis includes
+the effective characteristic tests at zero and infinity. The unrestricted
+polynomial GAS problem is open in the manuscript.
+
+[WindingAnnulus](Plane/WindingAnnulus.lean) gives the period-annulus
+dichotomy. [AnalyticEvolution](Plane/AnalyticEvolution.lean) and
+[PassageChart](Plane/PassageChart.lean) construct analytic return
+charts by local inversion and two successive passages. The
+[orbit correspondence](Plane/GerkoOrbitImage.lean) identifies
+geometric periodic orbits with the real-coordinate definition of
+`Hilbert16.ODE.Orbit`. [GerkoBridge](Plane/GerkoBridge.lean) transfers
+the isolated-cycle bound to the rescaled flow. This gives the
+dichotomy under the class promise and `Hilbert16.ODE.Uniform`.
 
 ## Section 11 and Appendices B and C
 
@@ -188,16 +298,47 @@ bijection and the exact cardinality of the set of invariant circles.
 It also proves that no computable outer bound covers all its circles.
 [CrossCircle](Plane/CrossCircle.lean) gives boundedness of the forward
 orbits. [CrossHyperbolic](Plane/CrossHyperbolic.lean) computes the
-transverse equation and its multiplier. The upper bound for arbitrary
-bounded planar fields still depends on the general geometric and
-effective steps behind the periodic-orbit search.
+transverse equation and its multiplier. [ProbeUpper](Plane/ProbeUpper.lean)
+proves `Probe.Data.global_upper` for a unique Lyapunov stable equilibrium,
+bounded positive trajectories and hyperbolic periodic orbits.
+[AngularGlobal](Plane/AngularGlobal.lean) enumerates lower bounds on
+the number of distinct periodic orbits, proves the bounds on finiteness
+and infinitude, and excludes a single cycle under local attraction.
+[AngularDecision](Plane/AngularDecision.lean) decides GAS when suitable
+inner and outer radii are given. [AngularRay](Plane/AngularRay.lean)
+identifies the radial test with a transverse first-return test.
+
+[CycleCertificate](Plane/CycleCertificate.lean) proves that a sign-changing
+return admits a rational transverse segment and a rational time window.
+[ProbeFlow](Plane/ProbeFlow.lean) encloses the partial flow on rational
+space-time boxes. [ProbeCompact](Plane/ProbeCompact.lean) proves that a
+finite grid suffices for the compact quantifiers.
+[ProbeDetection](Plane/ProbeDetection.lean) constructs a single enumeration
+from the forward field oracle. It can check the entire plane or an
+arbitrary disk of reciprocal integer radius.
 
 **Theorem 11.2 and Appendix C.** `Cross.universal_complete` includes
 Π⁰₂-complete LS and Σ⁰₂-complete LAS in the angular family. Its inner
 profile uses exp(−1/s⁴) for s equal to squared radius.
-[ReturnHyperbolic](Plane/ReturnHyperbolic.lean) proves the angular upper
-bounds from a section and enumerable tests. The globally attractive
-example of Section 4 supplies the lower bound without small cycles.
+[AngularUpper](Plane/AngularUpper.lean) derives the angular upper bounds
+from point evaluations and box bounds under hyperbolicity of the
+one-turn map. The globally attractive example of Section 4 supplies the
+lower bound without small cycles.
+
+[WindingIndex](Plane/WindingIndex.lean) uses average velocities to
+deform a tangent vector to a half-period chord. Such a chord reverses
+sign after half a period and cannot have a closed logarithm.
+[WindingTrap](Plane/WindingTrap.lean) proves nonzero winding in a disk
+where zero is the only equilibrium, and trapping by arbitrarily small
+cycles. [CycleLimit](Plane/CycleLimit.lean) proves the needed local
+limit-set result for partial flows. [ProbeExit](Plane/ProbeExit.lean)
+enumerates the backward exit test using the same forward oracle.
+`Probe.Data.local_upper` proves the Π⁰₂ and difference-class bounds for
+LS and LAS. `Probe.Data.no_small` proves both Π⁰₂ upper bounds when
+there are no arbitrarily small periodic orbits. Neither requires a
+bound on the periods or a supplied isolating neighborhood. The proof
+uses hyperbolicity to ensure a sign change on sufficiently small cycles.
+The search itself needs no derivative or winding test.
 
 [JointStrip](Plane/JointStrip.lean) proves the exterior criterion for the
 combined field. [JointInversion](Plane/JointInversion.lean) relates local
@@ -213,15 +354,27 @@ computes the normal multiplier from the Cartesian variational equation
 and constructs a solution with nonzero normal component. The multiplier
 is positive and differs from one. The project does not prove a general
 equivalence of this variational criterion with differentiability properties
-of nonlinear Poincaré maps. The general planar upper bounds in Theorem
-11.2 still require the effective geometric inputs.
+of nonlinear Poincaré maps.
 
-**Proposition 11.3.** [ReturnFocus](Plane/ReturnFocus.lean) and
-[ReturnEvents](Plane/ReturnEvents.lean) prove the strict one-turn comparison
-and the outcome for a convergent stream under the score hypotheses and
-the indicated section and polar equation. Realizing all such data by the
-specified elementary field and establishing all the focus promises are
-unfinished.
+**Proposition 11.3.** [SpiralUpper](Plane/SpiralUpper.lean) proves
+`Spiral.upper` for fields with angular velocity one on the focus promise.
+[SpiralSection](Plane/SpiralSection.lean) constructs a local return
+section without assuming completeness. [TurnTest](Plane/TurnTest.lean)
+includes the remaining time between the last rational mesh point and 2π.
+
+[PredictionResult](Plane/PredictionResult.lean) proves
+`Return.Focus.reduction`. One pair of elementary score formulas suffices
+for all convergent computable binary predictors. The reduction uses
+a primitive recursive change of parameter. The event marker uses the
+product v(v + ℓ) in place of four squares, with the same target π²(j + 1).
+[PredictionSmooth](Plane/PredictionSmooth.lean) proves the common jet.
+[FocusAnalytic](Plane/FocusAnalytic.lean) proves that there are finitely
+many periodic orbits. Its proof constructs analytic dependence through
+a full turn, including at inverse squared radius zero, by solving an ODE
+in a space of holomorphic functions. The upper and lower results use
+different representations. The latter proves the explicit formula,
+regularity, and reduction on its index. It does not compile a program
+for uniform approximations of every derivative.
 
 **Proposition 11.4.** [OscResults](Plane/OscResults.lean) proves
 `Oscillator.oscillator_unconditional` for every prescribed common jet order.
@@ -233,11 +386,11 @@ formulation in the same file.
 
 ## What a complete verification would still require
 
-Three major items remain. One is validated integration and the
-representation of effective names, including the distance upper bounds.
-Another is effective desingularization, planar separation, the construction
-of sections and the finiteness theorem for analytic passages. The third
-is the full realization of the finite-expression cutoff and focus
-constructions. A successful run of the audit establishes the formal
-claims above subject to their stated hypotheses. It does not close
-these gaps.
+The main outstanding tasks are effective resolution of singularities
+and its use in the local tests, analytic arms at nonisolated zeros, the
+full return-interval argument and the finiteness input in Appendix A.
+These include theorems from outside the manuscript. A proof for
+finite rational or exact jet names does not implement the entire
+real-algebraic or Noetherian input language. Several explicit lower
+bounds still need compilers into the full derivative or Taylor
+representation. Each entry above specifies the corresponding scope.

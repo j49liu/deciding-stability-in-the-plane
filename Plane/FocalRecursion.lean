@@ -76,4 +76,41 @@ theorem all_orders (hJ : F 0 = J) (hF : ∀ i, Field A (i+1) (F i)) :
   simp only [step,dite_eq_right h]
   exact (extend hF n (fun i _ => seq i)).choose_spec
 
+
+/-- Any finite verified prefix can be continued by the homological solver.
+This lets a search choose arbitrary homogeneous candidates at earlier orders. -/
+theorem complete_prefix (hJ : F 0 = J) (hF : ∀ i, Field A (i+1) (F i))
+    {V : ℕ → Scalar α} {c : ℕ → α → ℝ} {N : ℕ}
+    (hV : ∀ i, Form A (i+2) (V i)) (hc : ∀ i, c i ∈ A)
+    (ho : ∀ i, Odd i → c i = 0) (hv : V 0 = rad) (hz : c 0 = 0)
+    (hh : ∀ i ≤ N, ∑ k ∈ range (i+1), Lie (V k) (F (i-k)) = scale (c i) (radial (i+2))) :
+    ∃ W d, Recursion A F W d ∧ ∀ i ≤ N, d i = c i := by
+  let init (n : ℕ) : Stage A n := ⟨V n,c n,hV n,hc n,ho n⟩
+  let next (n : ℕ) (p : ∀ i, i < n → Stage A i) :=
+    if n ≤ N then init n else (extend hF n p).choose
+  let seq : ∀ n, Stage A n := Nat.strongRec next
+  have he (i : ℕ) : seq i = next i (fun j _ => seq j) := Nat.strongRec_eq _ _
+  have hi (i : ℕ) (h : i ≤ N) : seq i = init i := by rw [he]; simp [next,h]
+  refine ⟨fun n => (seq n).V,fun n => (seq n).c,
+    ⟨by rw [hi 0 (Nat.zero_le _)];exact hv,by rw [hi 0 (Nat.zero_le _)];exact hz,
+      fun i => (seq i).form,fun i => (seq i).coeff,fun i => (seq i).odd,?_⟩,
+    fun i h => congrArg Stage.c (hi i h)⟩
+  intro n
+  by_cases hn : n ≤ N
+  · rw [hi n hn]
+    refine Eq.trans ?_ (hh n hn)
+    apply sum_congr rfl
+    intro i h
+    have := mem_range.mp h
+    rw [hi i (by omega)]
+  rw [sum_range_succ,tsub_self,hJ]
+  have hprev : (∑ k ∈ range n, Lie (seq k).V (F (n-k))) =
+      remainder F n (fun i _ => seq i) := by
+    apply sum_congr rfl
+    intro i h
+    rw [dite_eq_left (mem_range.mp h)]
+  rw [hprev,he n]
+  simp only [next,ite_eq_right hn]
+  exact (extend hF n (fun i _ => seq i)).choose_spec
+
 end Plane.Focal

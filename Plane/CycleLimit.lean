@@ -147,6 +147,33 @@ lemma blocked (hd : f.Solves F) (h : f.Trapped x R) (hr : f.Reverses b)
     obtain ⟨k,hnk,hk,h₃,h₄⟩ := hright n
     exact not_le.mpr (h₂.trans h₄) (ho ⟨hn,h₁⟩ ⟨hk,h₃⟩ hnk)
 
+theorem no_chain (hc : Continuous F) (hd : f.Solves F) (hr : f.Reverses b)
+    (h : f.Trapped x R) (hxn : x ≠ 0)
+    (hz : ∀ z, z ≠ 0 → ‖z‖ ≤ R → F z ≠ 0)
+    (ha : ∀ z, z ≠ 0 → f.Trapped z R → ¬ f.Returns z)
+    (hy : MapClusterPt y atTop (f.run x)) (hyn : y ≠ 0)
+    (hz' : MapClusterPt z atTop (f.run y)) (hzn : z ≠ 0) : False := by
+  have hy' := trap_cluster h hy
+  have htz := trap_cluster hy' hz'
+  have hw := hr.nonzero hzn zero_le_one (htz 1 zero_le_one).1
+  obtain ⟨C⟩ := chart_exists hc (hz _ hw (htz 1 zero_le_one).2)
+  have hv := visits C hd hy' hz' one_pos C.center
+    (P := fun _ => True) (Eventually.of_forall fun _ => trivial)
+  obtain ⟨u,hu,_,hu',_⟩ := hv 1
+  obtain ⟨v,hv,_,hv',_⟩ := hv (u+1)
+  have hu0 : 0 < u := by linarith
+  have huv : u < v := by linarith
+  have hv0 := hu0.trans huv
+  have hnx := ha _ hxn h
+  have hne : C.X (f.run y u) ≠ C.X (f.run y v) := by
+    intro he
+    have heq : f.run y u = f.run y v := C.inj (Complex.ext he (hu'.1.trans hv'.1.symm))
+    exact ha _ hyn hy'
+      (hr.returns_of_twice hu0.le huv (hy' v hv0.le).1 heq)
+  rcases hne.lt_or_gt with hlt|hgt
+  · exact blocked C hd h hr hnx hy u v hu0 hv0 hu' hv' hlt
+  · exact blocked C hd h hr hnx hy v u hv0 hu0 hv' hu' hgt
+
 /-- Localized Poincaré--Bendixson test. Two successive limit sets
 would force two different crossings in the first limit set. -/
 theorem attracted (hc : Continuous F) (hd : f.Solves F) (hr : f.Reverses b)
@@ -156,23 +183,7 @@ theorem attracted (hc : Continuous F) (hd : f.Solves F) (hr : f.Reverses b)
   by_contra hn
   obtain ⟨y,hy,hy',hyn⟩ := next_orbit h hn hs
   obtain ⟨z,hz',htz,hzn⟩ := next_orbit hy' hyn hs
-  have hw := hr.nonzero (nonzero htz hzn) zero_le_one (htz 1 zero_le_one).1
-  obtain ⟨C⟩ := chart_exists hc (hz _ hw (htz 1 zero_le_one).2)
-  have hv := visits C hd hy' hz' one_pos C.center
-    (P := fun _ => True) (Eventually.of_forall fun _ => trivial)
-  obtain ⟨u,hu,_,hu',_⟩ := hv 1
-  obtain ⟨v,hv,_,hv',_⟩ := hv (u+1)
-  have hu0 : 0 < u := by linarith
-  have huv : u < v := by linarith
-  have hv0 := hu0.trans huv
-  have hnx := ha _ (nonzero h hn) h
-  have hne : C.X (f.run y u) ≠ C.X (f.run y v) := by
-    intro he
-    have heq : f.run y u = f.run y v := C.inj (Complex.ext he (hu'.1.trans hv'.1.symm))
-    exact ha _ (nonzero hy' hyn) hy'
-      (hr.returns_of_twice hu0.le huv (hy' v hv0.le).1 heq)
-  rcases hne.lt_or_gt with hlt|hgt
-  · exact blocked C hd h hr hnx hy u v hu0 hv0 hu' hv' hlt
-  · exact blocked C hd h hr hnx hy v u hv0 hu0 hv' hu' hgt
+  exact no_chain hc hd hr h (nonzero h hn) hz ha hy (nonzero hy' hyn)
+    hz' (nonzero htz hzn)
 
 end Plane.Cycle

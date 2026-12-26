@@ -1,9 +1,10 @@
 # Deciding stability in the plane
 
 Lean 4 companion to Jun Liu’s manuscript *Deciding stability in the plane*.
-This is a partial formalization. The [theorem guide](THEOREMS.md) distinguishes
-the results proved for explicit vector fields from implications that require
-geometric or algorithmic input. It also records differences from the manuscript.
+The [theorem guide](THEOREMS.md) tracks the paper section by section.
+It identifies which algorithms Lean constructs, which hypotheses remain,
+and where the formal statements differ from the manuscript. The full
+manuscript is still beyond the scope of the checked results.
 
 ## Where to start
 
@@ -20,6 +21,18 @@ geometric or algorithmic input. It also records differences from the manuscript.
 * [The prediction theorem](Plane/Changes.lean) gives Taylor programs for
   polynomial fields whose stability admits convergent computable
   predictions with no computable bound on the number of revisions.
+* [The focal computation](Plane/FocalFinite.lean) decides the center,
+  LS and LAS questions at each fixed degree with linear part J.
+  [Exact algebraic arithmetic](Plane/FocalAlgebraic.lean) implements
+  the coefficient tests.
+* [The first-return search](Plane/SlitResult.lean) certifies strict
+  displacements on a supplied interval of transverse first returns.
+  [The cycle search](Plane/ProbeUpper.lean) uses the same field
+  oracle to derive the general hyperbolic-cycle bounds.
+* [The two-pole proof](Plane/PoleRays.lean) gives the geometric
+  alternative and the entry test for maximal polynomial flows.
+  [The rational implementation](Plane/PoleRaysUniversal.lean)
+  separates the compact test from the local admissibility problem.
 * [The oscillator](Plane/OscResults.lean) realizes Π⁰₂-complete global
   asymptotic stability with negative divergence and prescribed common
   finite Taylor data.
@@ -70,3 +83,18 @@ import Plane
 Lean checks the stated implications. The audit cannot establish that a
 hypothesis is available for a particular input language or that a formal
 statement captures every clause of a paper theorem.
+
+## Analytic and polynomial dependencies
+
+The project includes adaptations of the analytic local flow,
+Weierstrass preparation, and polynomial orbit definitions from
+[Alex Gerko’s proof](https://github.com/agerko1729/hilbert-16-uniform/tree/b415e7ba0ec3fc30b65fb2a4bc1564c7a0f9f2b2).
+Each adapted module names its source. The
+[license](docs/Gerko-LICENSE.txt) and
+[FourCycles notice](docs/FourCycles-LICENSE.txt) are included.
+
+The main build takes `Hilbert16.ODE.Uniform` as an explicit hypothesis
+in [two consequences](Plane/GerkoConsequences.lean). The upstream
+project uses a different Lean release. The degree-uniform theorem
+concerns polynomial fields. The analytic nonaccumulation claim in
+Appendix A needs a separate argument.

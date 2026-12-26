@@ -189,6 +189,81 @@ import Plane
 #print axioms Plane.Cycle.local_upper
 #print axioms Plane.Cycle.acyclic_upper
 
+#print axioms Plane.Euler.Net.probe_sound
+#print axioms Plane.Euler.Net.probe_complete
+#print axioms Plane.Euler.Net.fieldProbe_complete
+#print axioms Plane.Euler.Net.point_canonical
+#print axioms Plane.Probe.Window.detected_iff
+#print axioms Plane.Probe.Tested.compact
+#print axioms Plane.Probe.System.detection
+#print axioms Plane.Probe.System.backward_exit
+#print axioms Plane.Probe.Data.local_upper
+#print axioms Plane.Probe.Data.no_small
+#print axioms Plane.Probe.Data.global_upper
+#print axioms Plane.Evolution.PolynomialChart.Rational.covers
+#print axioms Plane.Evolution.PolynomialChart.Rational.entry_re
+#print axioms Plane.Evolution.PolynomialChart.Rational.classification
+#print axioms Plane.Focal.Form.solve
+#print axioms Plane.Focal.all_orders
+#print axioms Plane.Focal.Recursion.estimate
+#print axioms Plane.Focal.Recursion.displacement
+#print axioms Plane.Focal.Recursion.signs
+#print axioms Plane.Focal.Recursion.center
+#print axioms Plane.Focal.Recursion.cutoff
+#print axioms Plane.Focal.diagonal_field
+
+#print axioms Plane.Transverse.first_backward
+#print axioms Plane.Transverse.local_attraction
+#print axioms Plane.Focal.Exact.uniform_series
+#print axioms Plane.Focal.Exact.rationalNames
+#print axioms Plane.Angular.local_upper
+
+#print axioms Plane.Focal.Exact.equivalence
+#print axioms Plane.Focal.Recursion.center_stability
+#print axioms Plane.Focal.polynomial_cutoff
+#print axioms Plane.Focal.Exact.fixed_degree
+#print axioms Plane.Angular.Complete.zero_or_two
+#print axioms Plane.Angular.count_upper
+#print axioms Plane.Angular.count_enumerable
+#print axioms Plane.Angular.failure_re
+#print axioms Plane.Angular.decides
+#print axioms Plane.Angular.first_hit
+#print axioms Plane.Angular.ray_branch
+#print axioms Plane.Angular.radial_hyperbolic
+#print axioms Plane.Angular.slope_upper
+#print axioms Plane.Passage.propagate
+#print axioms Plane.Passage.analytic_returns
+#print axioms Plane.Passage.analytic_zero
+#print axioms Plane.Passage.returns_of_analytic
+#print axioms Plane.Evolution.PolynomialChart.annulus_of_finite
+#print axioms Plane.Evolution.PolynomialChart.gerko_orbit
+#print axioms Plane.Evolution.PolynomialChart.gerko_original
+#print axioms Plane.Evolution.PolynomialChart.isolated_bound
+#print axioms Plane.Evolution.PolynomialChart.isolated_finite
+#print axioms Plane.Return.Predictor.AnalyticSection.polynomial_count
+#print axioms Plane.Return.Predictor.polynomial_predictions
+#print axioms Plane.Evolution.PolynomialChart.polynomial_annulus
+
+#print axioms Plane.Isolates.lojasiewicz
+#print axioms Plane.Isolates.isolation_of_rcf
+#print axioms Plane.Transverse.Incoming.criterion
+#print axioms Plane.Focal.Exact.algebraicNames
+#print axioms Plane.Focal.Exact.algebraic_range
+#print axioms Plane.Focal.Exact.algebraic_comparisons
+#print axioms Plane.Return.Predictor.AnalyticSection.local_alternative
+#print axioms Plane.Return.Predictor.local_predictions
+#print axioms Plane.Slit.arrival
+#print axioms Plane.Slit.sound
+#print axioms Plane.Slit.complete
+#print axioms Plane.Slit.projection
+
+#print axioms Plane.Hit.along
+#print axioms Plane.Slit.analytic
+#print axioms Plane.Slit.search
+#print axioms Plane.Slit.Input.center
+#print axioms Plane.Slit.Input.analytic_predictions
+#print axioms Plane.Slit.Input.polynomial_predictions
+
 /- Cover private lemmas and auxiliaries as well as the named results. -/
 open Lean in
 set_option maxHeartbeats 0 in
