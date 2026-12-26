@@ -246,6 +246,27 @@ gives the monic relation and [BranchUnit](Plane/BranchUnit.lean)
 identifies the tangential derivative on the curve.
 [BranchWindow](Plane/BranchWindow.lean) certifies the first shifted
 row and a bound beyond all possible indicial roots.
+
+[MarkPull](Plane/MarkPull.lean) computes a finite chain for a point
+blow-up. [MarkTrace](Plane/MarkTrace.lean) proves that the original pair
+pulled back along a marked path is the divided pair times an exceptional
+monomial and an analytic unit. At the terminal point only a power of x
+remains. [MarkRows](Plane/MarkRows.lean) detects divisibility by this
+power. [MarkTraverse](Plane/MarkTraverse.lean) tests for a transverse
+simple zero of the quotient. [MarkTest](Plane/MarkTest.lean) checks that
+both components vanish on the resulting implicit curve.
+
+[MarkDecision](Plane/MarkDecision.lean) proves `Chain.isolation` by
+running the two searches together, with a separate certificate for an
+identically zero germ. [MarkTangent](Plane/MarkTangent.lean) decides the
+tangency identity in Section 7 on a supplied chart.
+[MarkAttraction](Plane/MarkAttraction.lean) proves `Chain.monodromy` and
+`Chain.las_decision_iff`. On finite chains, an LAS algorithm on
+monodromic inputs suffices for LAS on the entire domain. The same file
+gives two smooth, globally Lipschitz fields with one local code, both
+LAS, of which only one is GAS. This last example concerns local data
+with smooth extensions.
+
 [Isolation](Plane/Isolation.lean) proves c.e.-completeness of isolation
 on one family of polynomial Taylor programs.
 
@@ -264,9 +285,9 @@ and no supplied tail information.
 
 [IsolatesOracle](Plane/IsolatesOracle.lean) proves that
 the value and bounds interface sufficient for Theorem 2.1 cannot
-semidecide isolation even for quadratic polynomials. Construction of
-analytic arms and a full decision procedure for nonisolated equilibria
-remain open in this project.
+semidecide isolation even for quadratic polynomials. The missing decision in
+Theorem 7.1 concerns LS at nonisolated zeros. It requires the sector
+criterion and its implementation on the resolved field.
 
 **Theorem 8.1, Lemmas 8.2–8.3 and Corollary 8.4.**
 [Incoming](Plane/Incoming.lean) treats an isolated analytic equilibrium
@@ -563,10 +584,9 @@ formulation in the same file.
 
 ## What a complete verification would still require
 
-Section 7 requires effective operations on equilibrium arms.
-Appendix A still requires the analytic passage models and their
-finiteness theorem. Finite chains have both identity decisions,
-including restriction to an implicit curve. Their application to
-the full marked tree and several conversions to derivative names
-still require verification. The
+Section 7 requires a proof of the sector criterion and the resulting
+LS decision at nonisolated equilibria. The isolation and individual
+graph tests are proved. Appendix A requires the analytic passage models
+and their finiteness theorem. Several conversions to derivative names
+also require verification. The
 unrestricted polynomial GAS problem remains an open question in the manuscript.

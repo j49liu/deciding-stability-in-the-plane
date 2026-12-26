@@ -460,6 +460,33 @@ import Plane
 #print axioms Plane.Branch.Chart.accept
 #print axioms Plane.Branch.implicit_identity
 
+#print axioms Plane.Chain.pull_pr
+#print axioms Plane.Chain.System.pull
+#print axioms Plane.Chain.Represents.pull
+#print axioms Plane.Chain.rows_re
+#print axioms Plane.Chain.System.rows_iff
+#print axioms Plane.Chain.System.field_dy
+#print axioms Plane.Resolve.Mark.tip
+#print axioms Plane.Resolve.HasTip.detects
+#print axioms Plane.Resolve.MarkedPath.found
+#print axioms Plane.Resolve.found_iff
+#print axioms Plane.Resolve.Route.reach_re
+#print axioms Plane.Branch.transverse_iff
+#print axioms Plane.Branch.Transverse.chart
+#print axioms Plane.Branch.tangency_identity
+#print axioms Plane.Chain.tip_re
+#print axioms Plane.Chain.Represents.tip
+#print axioms Plane.Chain.accumulation_re
+#print axioms Plane.Chain.Represents.accumulation
+#print axioms Plane.Chain.isolation
+#print axioms Plane.Chain.monodromy
+#print axioms Plane.Chain.las_off_monodromy
+#print axioms Plane.Chain.las_decision_iff
+#print axioms Plane.Chain.las_prediction
+#print axioms Plane.Chain.polynomial_las_prediction
+
+#print axioms Plane.Chain.gas_no_predictor
+
 /- Cover private lemmas and auxiliaries as well as the named results. -/
 open Lean in
 set_option maxHeartbeats 0 in

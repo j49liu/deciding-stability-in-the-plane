@@ -5,8 +5,9 @@ The [theorem guide](THEOREMS.md) tracks the paper section by section.
 The proofs cover the explicit families, many of the upper bounds,
 the polynomial predictors, the two-pole classification for rational
 polynomial fields, and the characteristic decisions
-at isolated analytic equilibria. The algorithm for curves of equilibria
-and the analytic finiteness argument in Appendix A remain open here.
+at isolated analytic equilibria. For finite Noetherian chains the proofs
+also decide isolation and monodromy. Lyapunov stability at nonisolated
+zeros and the analytic finiteness argument in Appendix A remain open here.
 
 ## Where to start
 
@@ -33,6 +34,10 @@ and the analytic finiteness argument in Appendix A remain open here.
   directly from polynomial differential equations and algebraic initial
   values. The identity tests cover [ordinary expressions](Plane/ChainIdentity.lean)
   and [restrictions to implicit graphs](Plane/BranchIdentity.lean).
+  [The isolation decision](Plane/MarkDecision.lean) searches for a
+  certificate of isolation or a curve of common zeros. [The LAS
+  decision](Plane/MarkAttraction.lean) then covers every nonmonodromic
+  input, including a nonisolated equilibrium.
 * [The prediction theorem](Plane/Changes.lean) gives Taylor programs for
   polynomial fields whose stability admits convergent computable
   predictions with no computable bound on the number of revisions.
