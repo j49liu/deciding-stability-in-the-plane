@@ -14,7 +14,7 @@ def Marked (e m : ℕ) :=
   ∃ a j, MarkCheck e ((dy e)^[j] (field e 0)) a m ∨
     MarkCheck e ((dy e)^[j] (field e 1)) a m
 
-private theorem markCheck_re {α : Type} [Primcodable α] {e a m : α → ℕ} {A : α → Poly}
+theorem markCheck_re {α : Type} [Primcodable α] {e a m : α → ℕ} {A : α → Poly}
     (he : Primrec e) (hA : Primrec A) (ha : Primrec a) (hm : Primrec m) :
     REPred (fun z => MarkCheck (e z) (A z) (a z) (m z)) := by
   refine both (rows_re he hA ha) (both (transverse_re he hA ha) ?_)
@@ -36,7 +36,7 @@ theorem marked_re : REPred (fun z : ℕ × ℕ => Marked z.1 z.2) := by
 variable {e a : ℕ} {v : ℕ → Pt → ℝ} {N : Pt → Pt} {A : Poly}
   {P : Pt → ℝ} {ψ : ℝ → ℝ}
 
-private theorem common_along (h : Chart e A a v P ψ)
+theorem common_along (h : Chart e A a v P ψ)
     (he : ∀ᶠ z in 𝓝 (0:Pt), ∀ k, N z k = value (fun i => v i z) (field e k)) (m : ℕ) :
     (∀ l < m, Accept e A ((dy e)^[l] (field e 0)) a (tangent e A) ∧
       Accept e A ((dy e)^[l] (field e 1)) a (tangent e A)) ↔

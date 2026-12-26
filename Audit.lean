@@ -651,6 +651,47 @@ import Plane
 #print axioms Plane.Chain.nonisolated_decision_iff
 #print axioms Plane.Chain.ls_decision_iff
 
+#print axioms Plane.Foliate.incoming_shear
+#print axioms Plane.Foliate.signed_re
+#print axioms Plane.Foliate.steps_nonzero
+#print axioms Plane.Foliate.region_constant_general
+#print axioms Plane.Foliate.root_constant_general
+#print axioms Plane.Foliate.walkExtra_iff
+#print axioms Plane.Foliate.startExtra_iff
+#print axioms Plane.Resolve.Arm.Data.branchSplit_iff
+#print axioms Plane.Foliate.ShearJet.recode_pr
+#print axioms Plane.Foliate.ShearJet.coefficients
+#print axioms Plane.Foliate.ShearJet.drop_coeff
+#print axioms Plane.Foliate.Route.raw_down
+#print axioms Plane.Foliate.Route.Linked.step
+#print axioms Plane.Foliate.Route.Graph.exact
+#print axioms Plane.Foliate.Route.Graph.divide
+#print axioms Plane.Foliate.Route.flags
+#print axioms Plane.Foliate.Route.orderTest_iff
+#print axioms Plane.Foliate.Route.tangentTest_iff
+#print axioms Plane.Foliate.Route.tip_iff
+#print axioms Plane.Foliate.Route.leaf_correct
+#print axioms Plane.Foliate.Route.leaf_re
+#print axioms Plane.Foliate.Route.run_correct
+#print axioms Plane.Foliate.Route.search
+#print axioms Plane.Chain.Input.reverse
+#print axioms Plane.Chain.incoming_decision
+#print axioms Plane.Chain.all_characteristics
+#print axioms Plane.Chain.nonisolated_ls
+#print axioms Plane.Chain.stability_off_monodromy
+#print axioms Plane.Chain.ls_iff_monodromic
+#print axioms Plane.Chain.predictions
+#print axioms Plane.Chain.polynomial_predictions
+#print axioms Plane.Chain.Table.compiler
+#print axioms Plane.AlgebraicSeries.table_chain
+#print axioms Plane.Evolution.PolynomialChart.Rational.polynomial_chain
+#print axioms Plane.Evolution.PolynomialChart.Rational.polynomial_nonisolated
+#print axioms Plane.Evolution.PolynomialChart.Rational.polynomial_off_monodromy
+#print axioms Plane.Evolution.PolynomialChart.Rational.polynomial_predictions
+#print axioms Plane.AlgebraicSeries.table_nonisolated
+#print axioms Plane.AlgebraicSeries.table_off_monodromy
+#print axioms Plane.AlgebraicSeries.table_all_bound
+
 /- Cover private lemmas and auxiliaries as well as the named results. -/
 open Lean in
 set_option maxHeartbeats 0 in

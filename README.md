@@ -5,10 +5,11 @@ The [theorem guide](THEOREMS.md) tracks the paper section by section.
 The proofs cover the explicit families, many of the upper bounds,
 the polynomial predictors, the two-pole classification for rational
 polynomial fields, and the characteristic decisions
-at isolated analytic equilibria. For finite Noetherian chains the proofs
-also decide isolation, monodromy and the obstruction from invariant
-equilibrium curves. Section 7 still needs a decision for outgoing
-characteristics in the complementary sectors at nonisolated zeros.
+at isolated analytic equilibria. For finite Noetherian chains and rational
+polynomials the proofs decide isolation, monodromy and both characteristic
+questions, including at a nonisolated zero. They decide both local
+stability questions off monodromy. For general Taylor programs Section 7
+still needs a limit test at nonisolated zeros.
 Appendix A needs the construction of the local transition
 equations for arbitrary analytic germs.
 
@@ -44,8 +45,13 @@ equations for arbitrary analytic germs.
   and [restrictions to implicit graphs](Plane/BranchIdentity.lean).
   [The isolation decision](Plane/MarkDecision.lean) searches for a
   certificate of isolation or a curve of common zeros. [The LAS
-  decision](Plane/MarkAttraction.lean) then covers every nonmonodromic
-  input, including a nonisolated equilibrium.
+  decision](Plane/MarkAttraction.lean) covers every nonmonodromic input.
+* [The characteristic algorithm for finite chains](Plane/ShearDecision.lean)
+  follows the zero set and the vector field in parallel. After
+  [straightening a graph](Plane/ShearArc.lean), the signed sector
+  search applies to both sides. The [polynomial specialization](Plane/ShearPolynomialTests.lean)
+  covers arbitrary rational degrees and supplies the last local test for
+  the fixed-degree revision bound.
 * [Analytic division](Plane/DivideFactor.lean) removes a scalar factor
   from any nonzero analytic planar field germ. The residual field
   has no other zero nearby. [The sector lemma](Plane/SectorLemma.lean)
@@ -71,7 +77,7 @@ equations for arbitrary analytic germs.
   to asymptotic stability under time reversal.
 * [The polynomial applications](uniform/Applications.lean) bound the
   number of revisions at fixed degree for LS and LAS at isolated zeros.
-  The LAS bound also covers nonisolated zeros. One predictor works
+  The joint bound covers every table. One predictor works
   across all degrees on isolated polynomial germs given by Taylor
   coefficients alone.
 * [The cycle search](Plane/ProbeUpper.lean) obtains the hyperbolic-cycle

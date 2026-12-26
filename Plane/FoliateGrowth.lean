@@ -14,7 +14,7 @@ open Euler.Net AlgebraicSeries BlowupJet Resolve Filter Topology
 
 variable {F G : Pt → Pt} {A : Jet} {s : Bool} {c : ℝ} {m d e : ℕ}
 
-private theorem axis_nonzero (h : Expansion A G) (ha : ∃ j, A (0,j) ≠ 0) :
+theorem axis_nonzero (h : Expansion A G) (ha : ∃ j, A (0,j) ≠ 0) :
     ∀ᶠ y in 𝓝 (0:ℝ), y ≠ 0 → G ![0,y] ≠ 0 := by
   obtain ⟨j,hj⟩ := ha
   have hk : ∃ k, A (0,j) k ≠ 0 := by

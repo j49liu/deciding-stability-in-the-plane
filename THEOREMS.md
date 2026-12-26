@@ -325,8 +325,7 @@ and no supplied tail information.
 
 [IsolatesOracle](Plane/IsolatesOracle.lean) proves that
 the value and bounds interface sufficient for Theorem 2.1 cannot
-semidecide isolation even for quadratic polynomials. The missing decision in
-Theorem 7.1 concerns LS at nonisolated zeros.
+semidecide isolation even for quadratic polynomials.
 
 [DivideAnalytic](Plane/DivideAnalytic.lean) differentiates the
 Weierstrass preparation of a pencil of functions in its parameter.
@@ -422,6 +421,31 @@ two decisions suffice for LS and are also necessary. They are LS at
 monodromic inputs and outgoing characteristics at nonisolated inputs
 where the boundary test is negative.
 
+[ShearSync](Plane/ShearSync.lean) follows two Taylor programs through
+the same charts. One tracks the equilibrium set. The other applies
+the adjugate to the field at each step. They can lose different powers
+of the exceptional coordinate. The punctured zeros of the latter are
+exactly the zeros of the former off the exceptional axes.
+
+At a marked graph [ShearOrder](Plane/ShearOrder.lean) finds the exact
+common transverse order on the punctured graph.
+[ShearDivide](Plane/ShearDivide.lean) proves the analytic quotient has
+no other nearby zero. [ShearJet](Plane/ShearJet.lean) computes the
+straightened Taylor coefficients from integer rays, and
+[ShearTangency](Plane/ShearTangency.lean) identifies both axis flags.
+[ShearArc](Plane/ShearArc.lean) accounts for the change in time
+orientation on each side. [ShearSearch](Plane/ShearSearch.lean) certifies
+the remaining depth separately at each split.
+
+[ShearDecision](Plane/ShearDecision.lean) proves `Chain.all_characteristics`
+on every valid finite input. Thus `Chain.nonisolated_ls` and
+`Chain.stability_off_monodromy` no longer need auxiliary decisions.
+`Chain.ls_iff_monodromic` and `Chain.las_decision_iff` reduce the two
+unrestricted decisions to their respective monodromic cases.
+[ShearPolynomialTests](Plane/ShearPolynomialTests.lean) includes
+`Evolution.PolynomialChart.Rational.polynomial_nonisolated` and
+`polynomial_off_monodromy` for arbitrary degree.
+
 **Theorem 8.1, Lemmas 8.2–8.3 and Corollary 8.4.**
 [Incoming](Plane/Incoming.lean) treats an isolated analytic equilibrium
 with a nonconstant incoming semiorbit. In this case LS and LAS
@@ -482,8 +506,8 @@ theorem before the table is chosen. The predictor never queries B.
 decisions at isolated zeros. `Uniform.isolated` gives a computable joint
 predictor with the same revision bound on every isolated table.
 `Uniform.asymptotic` gives the LAS bound on every table, since
-nonisolated zeros fail LAS. The only remaining hypothesis in
-`Uniform.all_tables` is an LS decision on nonisolated inputs.
+nonisolated zeros fail LAS. `AlgebraicSeries.table_all_bound` uses
+the nonisolated LS decision and requires only the uniform cycle bound.
 
 [PolynomialGerm](Plane/PolynomialGerm.lean) transfers isolated cycles
 between fields agreeing locally. [ProjectPolynomialGerm](Plane/ProjectPolynomialGerm.lean)
@@ -728,10 +752,8 @@ formulation in the same file.
 
 ## What a complete verification would still require
 
-Section 7 still needs an effective test for outgoing characteristics
-at nonisolated equilibria when the boundary obstruction is absent.
-The analytic factorization, sector lemma and boundary decision are proved.
-Appendix A needs the
-geometric construction of the coded passage equations. The four smooth examples have uniform
+For general Taylor programs Section 7 still needs the limit test for
+nonisolated LS. The finite chain and polynomial decisions are proved.
+Appendix A needs the geometric construction of the coded passage equations. The four smooth examples have uniform
 derivative tables, and Lemma 4.2 has explicit constants for arithmetic
 and sine expressions with bounded reciprocals. The unrestricted polynomial GAS problem remains an open question in the manuscript.
