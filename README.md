@@ -2,9 +2,10 @@
 
 Lean 4 companion to Jun Liu’s manuscript *Deciding stability in the plane*.
 The [theorem guide](THEOREMS.md) tracks the paper section by section.
-It identifies which algorithms Lean constructs, which hypotheses remain,
-and where the formal statements differ from the manuscript. The full
-manuscript is still beyond the scope of the checked results.
+The proofs cover the explicit families, many of the upper bounds, and
+the monodromic polynomial predictor. The main remaining gaps concern
+effective resolution of singularities, curves of equilibria, and the
+general analytic finiteness argument in Appendix A.
 
 ## Where to start
 
@@ -25,10 +26,18 @@ manuscript is still beyond the scope of the checked results.
   LS and LAS questions at each fixed degree with linear part J.
   [Exact algebraic arithmetic](Plane/FocalAlgebraic.lean) implements
   the coefficient tests.
-* [The first-return search](Plane/SlitResult.lean) certifies strict
-  displacements on a supplied interval of transverse first returns.
-  [The cycle search](Plane/ProbeUpper.lean) uses the same field
-  oracle to derive the general hyperbolic-cycle bounds.
+* [The isolation test](Plane/GermIsolation.lean) semidecides isolation
+  of an analytic zero from exact algebraic Taylor coefficients alone.
+* [The first-return search](Plane/GermClassification.lean) starts from
+  local Taylor data. On the monodromic promise it finds the section,
+  semidecides failure of the center condition, and relates stability
+  to asymptotic stability under time reversal.
+* [The polynomial applications](uniform/Applications.lean) give the
+  revision bound at fixed degree. One predictor works across all degrees
+  when the input supplies only Taylor coefficients. Both results assume
+  an isolated zero without incoming or outgoing characteristic arcs.
+* [The cycle search](Plane/ProbeUpper.lean) obtains the hyperbolic-cycle
+  bounds from rational evaluations and bounds on compact boxes.
 * [The two-pole proof](Plane/PoleRays.lean) gives the geometric
   alternative and the entry test for maximal polynomial flows.
   [The rational implementation](Plane/PoleRaysUniversal.lean)
@@ -93,8 +102,29 @@ Each adapted module names its source. The
 [license](docs/Gerko-LICENSE.txt) and
 [FourCycles notice](docs/FourCycles-LICENSE.txt) are included.
 
-The main build takes `Hilbert16.ODE.Uniform` as an explicit hypothesis
-in [two consequences](Plane/GerkoConsequences.lean). The upstream
-project uses a different Lean release. The degree-uniform theorem
-concerns polynomial fields. The analytic nonaccumulation claim in
-Appendix A needs a separate argument.
+The main build uses the statement `Hilbert16.ODE.Uniform` in
+[the polynomial proofs](Plane/GerkoConsequences.lean). To check those
+applications against the proof of this statement, run the second build
+after the setup above.
+
+```sh
+python3 verify_uniform.py
+```
+
+[The script](verify_uniform.py) stages the pinned upstream sources in
+`.lake/uniform` and uses their Lean 4.35.0 toolchain and Mathlib revision.
+It recompiles the required companion modules, imports the upstream orbit
+definitions and analytic flow directly, and adapts one SingleFold proof
+to the updated Mathlib characterization of finite generation. It runs
+the upstream audit, which checks the exact statement and all upstream
+declarations, then checks [Applications.lean](uniform/Applications.lean)
+and the imported companion and SingleFold declarations. Both audits
+inspect private proof bodies. The staging directory excludes the upstream
+comparison challenge.
+
+The second build is substantial. It compiles over 3,000 upstream modules.
+With an existing Git checkout containing the pinned revision, pass
+`--source /path/to/hilbert-16-uniform`. Use `--cached` to skip the Mathlib
+cache download if the staging project already has its dependencies.
+The polynomial bound applies to polynomial germs. The passage equations
+for arbitrary analytic germs require a separate finiteness theorem.

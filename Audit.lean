@@ -264,6 +264,80 @@ import Plane
 #print axioms Plane.Slit.Input.analytic_predictions
 #print axioms Plane.Slit.Input.polynomial_predictions
 
+#print axioms Plane.Isolates.lower_graph
+#print axioms Plane.Isolates.isolation_exact
+#print axioms Plane.Monodromy.transverse_axis
+#print axioms Plane.Monodromy.Disk.shrink
+#print axioms Plane.Monodromy.Disk.first
+#print axioms Plane.Monodromy.Disk.small_starts
+#print axioms Plane.Monodromy.lower_disk
+#print axioms Plane.Monodromy.barrier
+#print axioms Plane.Monodromy.extend
+#print axioms Plane.ChooseRay.selection
+#print axioms Plane.ChooseRay.turn_noSmall
+#print axioms Plane.ChooseRay.system
+#print axioms Plane.Slit.Seed.rational
+#print axioms Plane.Slit.seed_exists
+#print axioms Plane.Slit.disk_test
+#print axioms Plane.Slit.select
+#print axioms Plane.Slit.Disks.radius
+#print axioms Plane.Slit.Disks.interval
+#print axioms Plane.ChooseRay.choose_disk
+#print axioms Plane.ChooseRay.Names.interval
+#print axioms Plane.ChooseRay.Names.center
+#print axioms Plane.ChooseRay.Names.predictions
+#print axioms Plane.Slit.Input.known
+#print axioms Plane.Slit.Input.evaluate
+#print axioms Plane.Slit.Input.turned_polynomial_predictions
+
+#print axioms Plane.ChooseRay.Names.compute
+#print axioms Plane.ChooseRay.Names.polynomial_uniform
+#print axioms Plane.Monodromy.dual
+#print axioms Plane.Return.Section.first_inverse
+#print axioms Plane.ChooseRay.Names.inverse
+#print axioms Plane.ChooseRay.Names.dual
+#print axioms Plane.AlgebraicSeries.bridge
+#print axioms Plane.AlgebraicSeries.local_bridge
+#print axioms Plane.AlgebraicSeries.upper
+#print axioms Plane.AlgebraicSeries.stability
+#print axioms Plane.AlgebraicSeries.isolation
+#print axioms Plane.AlgebraicSeries.names
+#print axioms Plane.AlgebraicSeries.polynomial
+#print axioms Plane.AlgebraicSeries.polynomial_table
+#print axioms Plane.AlgebraicSeries.polynomial_table_iff
+#print axioms Plane.AlgebraicSeries.table_names
+#print axioms Plane.AlgebraicSeries.table_uniform
+#print axioms Plane.AlgebraicSeries.local_names
+#print axioms Plane.AlgebraicSeries.local_dual
+#print axioms Plane.AlgebraicSeries.local_center
+#print axioms Plane.AlgebraicSeries.local_predictions
+#print axioms Plane.AlgebraicSeries.characteristic_iff
+#print axioms Plane.AlgebraicSeries.outgoing
+#print axioms Plane.AlgebraicSeries.incoming
+#print axioms Plane.AlgebraicSeries.nonisolated
+#print axioms Plane.AlgebraicSeries.Guess.Untailed.cases
+#print axioms Plane.AlgebraicSeries.Guess.isolation
+#print axioms Plane.AlgebraicSeries.Guess.search
+#print axioms Plane.AlgebraicSeries.Guess.reduce
+#print axioms Plane.AlgebraicSeries.Guess.predictions
+#print axioms Plane.AlgebraicSeries.Guess.full
+#print axioms Plane.Return.Passage.inverse
+#print axioms Plane.Return.PassageSystem.close_circuit
+#print axioms Plane.Return.PassageSystem.isolated_lift
+#print axioms Plane.Return.PassageSystem.signs
+#print axioms Plane.Return.Section.isolated_of_limit_cycle
+#print axioms Plane.Return.PassageSystem.nonaccumulation
+#print axioms Plane.Return.PassageSystem.Presentation.noSmall
+#print axioms Plane.ChooseRay.Names.passage_predictions
+
+#print axioms Plane.AlgebraicSeries.Guess.predictions_for
+#print axioms Plane.Return.transfer_cycle
+#print axioms Plane.Return.noSmall_of_finite
+#print axioms Plane.Return.polynomial_germ
+#print axioms Plane.AlgebraicSeries.Guess.polynomial_predictions
+
+#print axioms Plane.AlgebraicSeries.all_tables
+
 /- Cover private lemmas and auxiliaries as well as the named results. -/
 open Lean in
 set_option maxHeartbeats 0 in

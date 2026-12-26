@@ -149,13 +149,22 @@ proves the leaf-sign and strip estimates. [ReturnIndicial](Plane/ReturnIndicial.
 and [ReturnImplicit](Plane/ReturnImplicit.lean) prove the indicial
 polynomial and the finite identity test under the graph hypotheses.
 [Isolation](Plane/Isolation.lean) proves c.e.-completeness of isolation
-on one family of polynomial Taylor programs. [Isolates](Plane/Isolates.lean) gives the finite jet criterion for
-isolation. [Growth](Plane/Growth.lean) proves the required planar
-Łojasiewicz inequality. The proof minimizes the sum of two squares
-on each side of a small square. Weierstrass preparation and a
-companion matrix give the power bound for nonzero critical values.
-`Isolates.isolation_of_rcf` requires enumerable coefficient graphs
-and the finite real algebraic decision procedure. [IsolatesOracle](Plane/IsolatesOracle.lean) proves that
+on one family of polynomial Taylor programs.
+
+[Isolates](Plane/Isolates.lean) gives the finite jet criterion for
+isolation. [Growth](Plane/Growth.lean) proves the planar Łojasiewicz
+inequality by minimizing a sum of squares on each side of a square.
+Weierstrass preparation and a companion matrix bound the nonzero
+critical values from below. [IsolateUpper](Plane/IsolateUpper.lean)
+proves `Isolates.isolation_exact`. A shifted level avoids the critical
+values, a polynomial Bézout identity certifies this fact, and a finite
+grid verifies the identity and the strict inequalities at one radius.
+This proof needs no real closed field decision procedure.
+[GermIsolation](Plane/GermIsolation.lean) specializes the search to
+convergent bivariate Taylor programs with exact algebraic coefficients
+and no supplied tail information.
+
+[IsolatesOracle](Plane/IsolatesOracle.lean) proves that
 the value and bounds interface sufficient for Theorem 2.1 cannot
 semidecide isolation even for quadratic polynomials. Construction of
 analytic arms and a full decision procedure for nonisolated equilibria
@@ -167,33 +176,78 @@ with a nonconstant incoming semiorbit. In this case LS and LAS
 coincide. Both hold exactly when there is no outgoing characteristic
 trajectory. Analyticity and isolation are local assumptions.
 
-[ReturnFlow](Plane/ReturnFlow.lean) transfers the return criteria to
-the flow. [HitAnalytic](Plane/HitAnalytic.lean) proves that the first
-return time and radius are analytic on an open interval of transverse
-first hits. [SlitComplete](Plane/SlitComplete.lean) verifies that the
-return projects a neighborhood onto any prescribed open interval
-around a fixed point. [SlitDetect](Plane/SlitDetect.lean) enumerates
-strict displacements using the field oracle. The certificate separately
-checks departure, avoidance of the closed ray, and arrival. This
-prevents a later crossing from masquerading as a first return.
+[AlgebraicCharacteristic](Plane/AlgebraicCharacteristic.lean) relates
+characteristic arcs to the maximal flow by shifting time to a tail on
+which the equation holds. `AlgebraicSeries.Guess.Untailed.cases` proves
+the three conclusions for a named germ. A nonisolated zero precludes
+LAS. An outgoing characteristic arc precludes LS. At an isolated zero,
+an incoming arc without an outgoing arc implies LAS.
 
-[SlitResult](Plane/SlitResult.lean) gives the center semidecision
-and LS and LAS predictors. Here a center means LS and a punctured
-neighborhood of periodic points. The input includes the direction
-and radius of a valid interval. The center test does not require a
-finiteness hypothesis. [ReturnLocal](Plane/ReturnLocal.lean) proves
-that a neighborhood free of whole isolated cycles suffices for the
-analytic predictor. This is the local nonaccumulation statement of
-Appendix A, which still requires a proof for arbitrary analytic germs.
+On the monodromic promise, zero is isolated and neither time direction
+has a characteristic arc. [ChooseRayAxis](Plane/ChooseRayAxis.lean)
+proves that the positive real ray is transverse near zero. A reflection
+orients the crossings. [ChooseRaySelection](Plane/ChooseRaySelection.lean)
+certifies the orientation and a disk from the exact jets and remainders.
+[SlitRadius](Plane/SlitRadius.lean) searches for one rational start whose
+entire first return stays in that disk. [Monodromy](Plane/Monodromy.lean)
+extends this one certificate to every smaller positive radius. It proves
+the order of the returns, shrinking arcs, and a positive lower bound
+on the times. [HitAnalytic](Plane/HitAnalytic.lean) proves analyticity of
+the return time and radius on the open interval.
+
+[SlitCompute](Plane/SlitCompute.lean) computes both functions at a named
+real radius in the interval. [SlitDetect](Plane/SlitDetect.lean) checks
+departure, avoidance of the closed ray, and arrival separately to exclude
+later crossings. [SlitProgram](Plane/SlitProgram.lean) combines the disk
+and interval searches. [SlitDualNames](Plane/SlitDualNames.lean) computes
+the two inverse return germs in the original coordinates. It proves LS
+of F iff LAS of −F fails, and LAS of F iff LS of −F fails. These equivalences
+and the co-c.e. center test need no finiteness assumption.
+
+[AlgebraicSeriesLocal](Plane/AlgebraicSeriesLocal.lean) constructs a
+Lipschitz extension from an enumerable coefficient graph and a single
+absolute tail certificate on a disk. The extension preserves both
+stability predicates. [GermClassification](Plane/GermClassification.lean)
+proves `AlgebraicSeries.local_dual` and `local_center` for the original
+field using integral curves. The center predicate includes LS and a
+punctured neighborhood of periodic points.
 
 [ReturnHilbert](Plane/ReturnHilbert.lean) injects switches of strict
 sign into distinct periodic orbits. [GerkoSection](Plane/GerkoSection.lean)
-shows that these orbits are nonstationary, even with other equilibria
-allowed. [GerkoConsequences](Plane/GerkoConsequences.lean) proves the
-degree bound for the number of revisions from `Hilbert16.ODE.Uniform`.
-The bound is chosen before the family and the section. It is never
-used in the computation. `Slit.Input.polynomial_predictions` constructs
-the tests from a field oracle and the given return interval.
+excludes stationary points on the section. [PolynomialSeries](Plane/PolynomialSeries.lean)
+compiles finite tables and proves that they cover exactly the polynomial
+fields of the indicated degree bound with real algebraic coefficients
+and zero constant term. [PolynomialMonodromy](Plane/PolynomialMonodromy.lean)
+uses this representation in a joint LS and LAS predictor.
+
+In the [Lean 4.35 build](uniform/Applications.lean), `Uniform.table`
+proves that, for each d, one primitive recursive predictor works on
+every monodromic table of degree at most d and changes its pair of
+answers at most 1 + B times. The proof obtains B from the upstream
+theorem before the table is chosen. The predictor never queries B.
+[TableBranches](Plane/TableBranches.lean) keeps this same bound when
+preliminary decisions select a branch. In `Uniform.all_tables`, the
+remaining hypotheses are the isolation decision, the two characteristic
+tests at isolated zeros, and the stability decision at nonisolated zeros.
+Those hypotheses are absent from `Uniform.table`.
+
+[PolynomialGerm](Plane/PolynomialGerm.lean) transfers isolated cycles
+between fields agreeing locally. `Uniform.unbounded_degree` gives a
+single predictor for monodromic polynomial germs of arbitrary degree
+when the name supplies only exact algebraic Taylor coefficients.
+Neither the degree nor the disk of agreement is needed. The theorem
+makes no uniform revision claim for that representation.
+
+**Appendix A.** [PassageSystem](Plane/PassageSystem.lean) treats a finite
+chain of deterministic passage equations. [PassageSystemChain](Plane/PassageSystemChain.lean)
+handles reversed transitions. [PassageSystemFlow](Plane/PassageSystemFlow.lean)
+proves that a whole isolated periodic orbit sufficiently near zero yields
+an isolated solution of the system. Finiteness of those isolated solutions
+then gives `NoSmallIsolated`. [PassageSystemPredict](Plane/PassageSystemPredict.lean)
+allows a different auxiliary section from the one the algorithm uses.
+The construction of the analytic corner transitions for arbitrary germs
+and the finiteness theorem for their equations remain unproved here.
+The degree-uniform theorem for polynomials does not supply either step.
 
 **Proposition 8.6.** [RotationExtension](Plane/RotationExtension.lean)
 and [RotationSection](Plane/RotationSection.lean) construct the analytic
@@ -235,8 +289,21 @@ multi-indices and total-degree tail bounds.
 [SeriesOracleComplete](Plane/SeriesOracleComplete.lean) proves
 `Euler.Net.Series.gas_complete` on the promise domain of pairs of
 program indices. The proof translates both variants of the one-circle
-construction into these names. The general LS and LAS bounds for
-analytic singularities still require the missing local tests.
+construction into these names. [AlgebraicSeries](Plane/AlgebraicSeries.lean) also derives the three
+general upper bounds from exact algebraic Taylor names with global
+absolute tails. [AlgebraicSeriesGuess](Plane/AlgebraicSeriesGuess.lean)
+removes the supplied tail bound for local prediction. The search increases
+a proposed geometric bound when a coefficient disproves it. After the
+last increase the predictor runs on a valid name, with the original
+stage counter. Convergence near zero is still promised.
+
+[GermPredictor](Plane/GermPredictor.lean) proves
+`AlgebraicSeries.Guess.full` for an arbitrary promise domain. It derives
+the isolation test and combines the other tests into one primitive
+recursive prediction procedure. The hypotheses that remain are the
+incoming and outgoing tests on isolated inputs, the LS test on
+nonisolated inputs, and local analytic nonaccumulation. The tests
+may themselves supply convergent guesses.
 
 **Proposition 9.2.** [Changes](Plane/Changes.lean) proves both
 `Horizontal.computable_prediction` and `Horizontal.no_revision_bound`.
@@ -282,7 +349,9 @@ charts by local inversion and two successive passages. The
 geometric periodic orbits with the real-coordinate definition of
 `Hilbert16.ODE.Orbit`. [GerkoBridge](Plane/GerkoBridge.lean) transfers
 the isolated-cycle bound to the rescaled flow. This gives the
-dichotomy under the class promise and `Hilbert16.ODE.Uniform`.
+dichotomy under the class promise. The main build makes the
+degree-uniform hypothesis explicit. The separate Lean 4.35 theorem
+[`Uniform.annulus`](uniform/Applications.lean) supplies its proof.
 
 ## Section 11 and Appendices B and C
 
@@ -386,11 +455,12 @@ formulation in the same file.
 
 ## What a complete verification would still require
 
-The main outstanding tasks are effective resolution of singularities
-and its use in the local tests, analytic arms at nonisolated zeros, the
-full return-interval argument and the finiteness input in Appendix A.
-These include theorems from outside the manuscript. A proof for
-finite rational or exact jet names does not implement the entire
-real-algebraic or Noetherian input language. Several explicit lower
-bounds still need compilers into the full derivative or Taylor
-representation. Each entry above specifies the corresponding scope.
+The largest gaps are the finite resolution tree and the transport of
+the local tests in Section 6, the construction and effective analysis
+of the equilibrium arms in Section 7, and the analytic passage models
+and their finiteness theorem in Appendix A. These gaps affect the general
+local decisions and the test for the two-pole class in Section 10.
+The monodromic polynomial results do not decide whether a given field
+satisfies the promise. The general Noetherian input compiler and several
+conversions to derivative names also remain to be checked. The
+unrestricted polynomial GAS problem remains an open question in the manuscript.

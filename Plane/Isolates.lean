@@ -8,10 +8,10 @@ A degree N Taylor polynomial that dominates ‖z‖^N near the origin
 certifies isolation. The search never needs a numerical estimate on the
 tail. Analyticity gives a higher-order error on some neighborhood.
 
-The general upper bound is conditional on two separate inputs. The
-isolated-zero Łojasiewicz inequality supplies existence of a successful
-degree. A real closed field decision procedure tests the finite polynomials.
-Neither input is needed for soundness of an individual certificate.
+The final theorem of this file separates the analytic inequality
+from the real closed field decision procedure. Plane.Growth proves the
+inequality. Plane.IsolateUpper proves the exact algebraic result with
+a direct certificate search that avoids the decision procedure.
 -/
 
 noncomputable section
