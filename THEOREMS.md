@@ -290,8 +290,16 @@ both components vanish on the resulting implicit curve.
 
 [MarkDecision](Plane/MarkDecision.lean) proves `Chain.isolation` by
 running the two searches together, with a separate certificate for an
-identically zero germ. [MarkTangent](Plane/MarkTangent.lean) decides the
-tangency identity in Section 7 on a supplied chart.
+identically zero germ. [ArmTest](Plane/ArmTest.lean) also tests the
+multiplicity of a common branch. [ArmTree](Plane/ArmTree.lean)
+checks every direction using finite algebraic covers.
+[ArmDepth](Plane/ArmDepth.lean) proves `Resolve.Arm.effective`.
+A partial recursive program halts on valid inputs, reporting the
+zero germ or a depth that suffices to separate all real branches.
+This output is a depth bound. The proof does not give an ordered list
+of arcs with sector labels.
+[MarkTangent](Plane/MarkTangent.lean) decides the tangency identity in
+Section 7 on a supplied chart.
 [MarkAttraction](Plane/MarkAttraction.lean) proves `Chain.monodromy` and
 `Chain.las_decision_iff`. On finite chains, an LAS algorithm on
 monodromic inputs suffices for LAS on the entire domain. The same file

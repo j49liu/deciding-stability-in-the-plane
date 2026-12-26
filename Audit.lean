@@ -519,6 +519,18 @@ import Plane
 #print axioms Plane.RadiusRule.small_disk
 #print axioms Plane.RadiusRule.constants_pr
 
+#print axioms Plane.Chain.marked_re
+#print axioms Plane.Chain.Represents.marked
+#print axioms Plane.Resolve.Exceptional.vanish_iff
+#print axioms Plane.Resolve.Mark.named
+#print axioms Plane.Resolve.Arm.Data.leaf
+#print axioms Plane.Resolve.Arm.Data.complete
+#print axioms Plane.Resolve.Arm.Data.sound
+#print axioms Plane.Resolve.Arm.depth_re
+#print axioms Plane.Resolve.Arm.depth_iff
+#print axioms Plane.Resolve.Arm.exists_certificate
+#print axioms Plane.Resolve.Arm.effective
+
 /- Cover private lemmas and auxiliaries as well as the named results. -/
 open Lean in
 set_option maxHeartbeats 0 in

@@ -25,7 +25,7 @@ theorem accumulation_re : REPred Accumulation := by
 
 variable {e : ℕ} {F : Pt → Pt}
 
-private theorem represents_zero (h : Represents e F) :
+theorem represents_zero (h : Represents e F) :
     (Witness e (field e 0) ∧ Witness e (field e 1)) ↔ F =ᶠ[𝓝 0] 0 := by
   obtain ⟨v,hv,hh⟩ := h
   rw [witness_iff hv,witness_iff hv]
@@ -43,7 +43,7 @@ private theorem reach_iff (h : Represents e F) : Reach Tip e ↔ Resolve.Route.F
   unfold Reach Resolve.Route.Found
   simp_rw [fun l => (Resolve.Route.represents h l).tip]
 
-private theorem zero_expansion : Expansion 0 F ↔ F =ᶠ[𝓝 0] 0 := by
+theorem zero_expansion : Expansion 0 F ↔ F =ᶠ[𝓝 0] 0 := by
   have hh (z : Pt) : term 0 z = 0 := by funext i; simp [term]
   constructor
   · intro h

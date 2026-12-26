@@ -45,6 +45,13 @@ import Plane.ApproxRadial
 import Plane.ApproxSpin
 import Plane.ApproxStencil
 import Plane.ApproxTube
+import Plane.ArmAlong
+import Plane.ArmDepth
+import Plane.ArmNode
+import Plane.ArmSearch
+import Plane.ArmSearchRE
+import Plane.ArmTest
+import Plane.ArmTree
 import Plane.Attractive
 import Plane.Binomial
 import Plane.BlowupAnalytic
