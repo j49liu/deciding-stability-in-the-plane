@@ -2,16 +2,17 @@
 
 Lean 4 companion to Jun Liu’s manuscript *Deciding stability in the plane*.
 The [theorem guide](THEOREMS.md) tracks the paper section by section.
-The proofs cover the explicit families, many of the upper bounds,
-the polynomial predictors, the two-pole classification for rational
-polynomial fields, and the characteristic decisions
-at isolated analytic equilibria. For finite Noetherian chains and rational
-polynomials the proofs decide isolation, monodromy and both characteristic
-questions, including at a nonisolated zero. They decide both local
-stability questions off monodromy. For general Taylor programs Section 7
-still needs a limit test at nonisolated zeros.
-Appendix A needs the construction of the local transition
-equations for arbitrary analytic germs.
+The proofs cover the explicit families, the polynomial predictors,
+the rational two-pole classification and the local analysis of curves
+of equilibria. For finite Noetherian chains and rational polynomials
+they decide both local stability questions off monodromy. For convergent
+algebraic Taylor programs they give a halting-oracle decision for
+Lyapunov stability at nonisolated zeros.
+
+The joint limit prediction for arbitrary analytic germs still depends
+on local nonaccumulation of isolated periodic orbits. The proof in
+Appendix A needs a construction of the local transition equations for
+every monodromic analytic germ.
 
 ## Where to start
 
@@ -62,7 +63,11 @@ equations for arbitrary analytic germs.
   on accumulating equilibria. [The boundary algorithm](Plane/ArmDecision.lean)
   decides the sign and tangency condition by reducing it to a finite
   [query on the zero set](Plane/ArmQuery.lean).
-* [The prediction theorem](Plane/Changes.lean) gives Taylor programs for
+* [The Taylor program tests](Plane/TaylorStability.lean) compute both
+  characteristic predicates and the boundary obstruction with one
+  halting oracle. [The finite certificate argument](Plane/TaylorJump.lean)
+  turns the two complementary searches into one convergent prediction.
+* [The revision lower bound](Plane/Changes.lean) gives Taylor programs for
   polynomial fields whose stability admits convergent computable
   predictions with no computable bound on the number of revisions.
 * [The focal computation](Plane/FocalFinite.lean) decides the center,
@@ -78,8 +83,8 @@ equations for arbitrary analytic germs.
 * [The polynomial applications](uniform/Applications.lean) bound the
   number of revisions at fixed degree for LS and LAS at isolated zeros.
   The joint bound covers every table. One predictor works
-  across all degrees on isolated polynomial germs given by Taylor
-  coefficients alone.
+  across all degrees on polynomial germs given by Taylor coefficients
+  alone, including at nonisolated equilibria.
 * [The cycle search](Plane/ProbeUpper.lean) obtains the hyperbolic-cycle
   bounds from rational evaluations and bounds on compact boxes.
 * [The two-pole proof](Plane/PoleRays.lean) gives the geometric

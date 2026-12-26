@@ -692,6 +692,42 @@ import Plane
 #print axioms Plane.AlgebraicSeries.table_off_monodromy
 #print axioms Plane.AlgebraicSeries.table_all_bound
 
+#print axioms Plane.Jump.Semi.of_not_re
+#print axioms Plane.Jump.test
+#print axioms Plane.Jump.apply_rule
+#print axioms Plane.Jump.iterate
+#print axioms Plane.Foliate.TaylorShear.deriv_coeff
+#print axioms Plane.Foliate.TaylorShear.straighten
+#print axioms Plane.Foliate.TaylorTip.marker_iff
+#print axioms Plane.Foliate.TaylorTip.marker_semi
+#print axioms Plane.Foliate.TaylorTip.endpoint
+#print axioms Plane.Foliate.TaylorLevel.level_iff
+#print axioms Plane.Foliate.TaylorLevel.split_semi
+#print axioms Plane.Foliate.TaylorLevel.split_iff
+#print axioms Plane.Foliate.TaylorSearch.search
+#print axioms Plane.AlgebraicSeries.Guess.all_characteristic_tests
+#print axioms Plane.Foliate.TaylorAlg.Named.add
+#print axioms Plane.Foliate.TaylorAlg.Named.mul
+#print axioms Plane.Foliate.TaylorAlg.Named.dx
+#print axioms Plane.Foliate.TaylorAlg.Named.dy
+#print axioms Plane.Foliate.TaylorSign.check_iff
+#print axioms Plane.Foliate.TaylorSign.check_semi
+#print axioms Plane.Foliate.TaylorSign.Represents.pull
+#print axioms Plane.Resolve.Arm.Ask.Taylor.ask_semi
+#print axioms Plane.Resolve.Arm.Ask.Taylor.ask_iff
+#print axioms Plane.Foliate.TaylorArm.pick
+#print axioms Plane.Foliate.TaylorArm.jet_correct
+#print axioms Plane.Foliate.TaylorArm.matrix_correct
+#print axioms Plane.Foliate.TaylorArm.clause_correct
+#print axioms Plane.Foliate.TaylorArm.pick_iff
+#print axioms Plane.Foliate.TaylorArm.attempt_semi
+#print axioms Plane.Foliate.TaylorArm.attempt_iff
+#print axioms Plane.AlgebraicSeries.Guess.arm_test
+#print axioms Plane.AlgebraicSeries.Guess.nonisolated_oracle
+#print axioms Plane.AlgebraicSeries.Guess.nonisolated_test
+#print axioms Plane.AlgebraicSeries.Guess.all_predictions
+#print axioms Plane.AlgebraicSeries.Guess.all_polynomial_germs
+
 /- Cover private lemmas and auxiliaries as well as the named results. -/
 open Lean in
 set_option maxHeartbeats 0 in

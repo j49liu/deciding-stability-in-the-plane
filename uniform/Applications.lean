@@ -7,6 +7,8 @@ import Plane.TableBranches
 import Plane.ProjectTable
 import Plane.ProjectPolynomialGerm
 import Plane.PolynomialGerm
+import Plane.ShearPolynomialTests
+import Plane.TaylorStability
 
 /-! # Polynomial fields and local passage equations with Gerko's proof -/
 
@@ -41,11 +43,23 @@ theorem asymptotic (d : ℕ) : ∃ B, AlgebraicSeries.AsymptoticTables d B :=
   AlgebraicSeries.asymptotic_bound Hilbert16.ODE.degree_uniform d
 
 open AlgebraicSeries in
-/-- Only the stability test on the nonisolated branch remains. -/
-theorem all_tables (d : ℕ) :
-    ∃ B, Search.DecidesOn (fun e => ¬ Cycle.Isolated (tableField d e))
-      (fun e => ODE.LS (tableField d e)) → AllTables d B :=
-  all_bound Hilbert16.ODE.degree_uniform d
+/-- One revision bound covers every algebraic table of the given degree,
+including tables with a nonisolated equilibrium at the origin. -/
+theorem all_tables (d : ℕ) : ∃ B, AllTables d B :=
+  table_all_bound Hilbert16.ODE.degree_uniform d
+
+/-- Rational polynomial tables may have different degrees. -/
+theorem rational : AlgebraicSeries.Guess.Predictions (fun _ => True) Rational.polynomial :=
+  Rational.polynomial_predictions Hilbert16.ODE.degree_uniform
+
+open AlgebraicSeries AlgebraicSeries.Guess Euler.Net in
+/-- The Taylor program need supply no degree bound or isolation test. -/
+theorem all_germs {g : Isolates.Graph} {D : ℕ → Prop} {F : ℕ → ℂ → ℂ}
+    (hg : Isolates.Enumerable g)
+    (h : ∀ e, D e → ∃ A, Untailed g e A (pointField (F e)))
+    (hp : ∀ e, D e → PolynomialAtZero (F e)) :
+    Predictions D F :=
+  all_polynomial_germs Hilbert16.ODE.degree_uniform hg h hp
 
 open AlgebraicSeries AlgebraicSeries.Guess Euler.Net in
 theorem isolated_germs {g : Isolates.Graph} {D : ℕ → Prop} {F : ℕ → ℂ → ℂ}
@@ -357,6 +371,8 @@ end Plane.Uniform.Coded
 #print axioms Plane.Uniform.asymptotic
 #print axioms Plane.Uniform.isolated_germs
 #print axioms Plane.Uniform.all_tables
+#print axioms Plane.Uniform.rational
+#print axioms Plane.Uniform.all_germs
 #print axioms Plane.Uniform.unbounded_degree
 #print axioms Plane.Uniform.annulus
 #print axioms Plane.Uniform.Coded.finite
@@ -375,7 +391,7 @@ run_cmd do
   for n in [``Plane.Uniform.predictions, ``Plane.Uniform.annulus,
       ``Plane.Uniform.monodromic, ``Plane.Uniform.table, ``Plane.Uniform.all_tables,
       ``Plane.Uniform.isolated, ``Plane.Uniform.asymptotic, ``Plane.Uniform.isolated_germs,
-      ``Plane.Uniform.unbounded_degree,
+      ``Plane.Uniform.rational, ``Plane.Uniform.all_germs, ``Plane.Uniform.unbounded_degree,
       ``Plane.Uniform.Coded.primitives, ``Plane.Uniform.Coded.finite,
       ``Plane.Uniform.Coded.LocalCode, ``Plane.Uniform.Coded.LocalCode.of_germ,
       ``Plane.Uniform.Coded.strict_at, ``Plane.Uniform.Coded.LocalCode.of_regular,

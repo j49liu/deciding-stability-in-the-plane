@@ -446,6 +446,29 @@ unrestricted decisions to their respective monodromic cases.
 `Evolution.PolynomialChart.Rational.polynomial_nonisolated` and
 `polynomial_off_monodromy` for arbitrary degree.
 
+[TaylorJumpDefs](Plane/TaylorJumpDefs.lean) represents a search relative
+to the halting problem by an enumerable check and a finite list of
+nonhalting claims. [TaylorJumpIterate](Plane/TaylorJumpIterate.lean)
+flattens proofs of arbitrary finite depth into a single certificate.
+[TaylorJump](Plane/TaylorJump.lean) turns complementary searches into
+a single primitive recursive predictor. Eventually the least correct
+certificate survives every stage and all smaller false ones have failed.
+
+[TaylorShear](Plane/TaylorShear.lean) computes the coefficients in
+straightened coordinates. [TaylorTip](Plane/TaylorTip.lean) and
+[TaylorLevel](Plane/TaylorLevel.lean) check multiplicities and invariant
+axes by testing for nonzero coefficients. [TaylorSearchTests](Plane/TaylorSearchTests.lean)
+proves `Guess.all_characteristic_tests` without isolation or tail bounds.
+[TaylorSign](Plane/TaylorSign.lean) tests signs on both sides of a
+resolved graph, including identities on it. [TaylorAsk](Plane/TaylorAsk.lean)
+lifts the test to the punctured zero set. [TaylorArmTest](Plane/TaylorArmTest.lean)
+checks the derivative conditions of `Sector.jet_iff` with these tests.
+
+[TaylorStability](Plane/TaylorStability.lean) proves
+`AlgebraicSeries.Guess.nonisolated_oracle` for both answers and
+`nonisolated_test` for the resulting limit prediction. These include the
+identically zero germ. This completes the oracle part of Theorem 7.1.
+
 **Theorem 8.1, Lemmas 8.2–8.3 and Corollary 8.4.**
 [Incoming](Plane/Incoming.lean) treats an isolated analytic equilibrium
 with a nonconstant incoming semiorbit. In this case LS and LAS
@@ -589,8 +612,11 @@ stage counter. Convergence near zero is still promised.
 In [FoliateCharacteristic](Plane/FoliateCharacteristic.lean),
 `AlgebraicSeries.Guess.isolated_predictions` now uses only local
 analytic nonaccumulation beyond the isolated input assumptions.
-`Guess.predictions_of_arms` works on arbitrary promise domains given
-nonaccumulation and a convergent LS test on nonisolated inputs.
+[TaylorStability](Plane/TaylorStability.lean) proves
+`Guess.all_predictions` for arbitrary promise domains assuming only
+local analytic nonaccumulation. For polynomial germs of arbitrary
+degree, `Guess.all_polynomial_germs` replaces that hypothesis with
+`Hilbert16.ODE.Uniform`.
 
 **Proposition 9.2.** [Changes](Plane/Changes.lean) proves both
 `Horizontal.computable_prediction` and `Horizontal.no_revision_bound`.
@@ -752,8 +778,9 @@ formulation in the same file.
 
 ## What a complete verification would still require
 
-For general Taylor programs Section 7 still needs the limit test for
-nonisolated LS. The finite chain and polynomial decisions are proved.
-Appendix A needs the geometric construction of the coded passage equations. The four smooth examples have uniform
+The missing step in Appendix A is to construct the coded passage
+equations for arbitrary monodromic analytic germs. The general analytic
+prediction theorem retains the nonaccumulation hypothesis.
+The four smooth examples have uniform
 derivative tables, and Lemma 4.2 has explicit constants for arithmetic
 and sine expressions with bounded reciprocals. The unrestricted polynomial GAS problem remains an open question in the manuscript.
