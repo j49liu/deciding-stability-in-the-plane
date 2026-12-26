@@ -1,9 +1,12 @@
 # Deciding stability in the plane
 
-Lean 4 companion to Jun Liu’s manuscript *Deciding stability in the plane*.
-The [theorem guide](THEOREMS.md) follows the 50-page manuscript at
-revision `f439418`. It links each result to its formal statement and
-records where the proofs use a different argument.
+Lean 4 formalization of Jun Liu’s paper *Deciding stability in the plane*,
+[Hexagon 2612.08232v1](https://hexagonmath.org/abs/2612.08232) (December 2026).
+[Read the paper (PDF)](paper/deciding-stability-in-the-plane-2612.08232v1.pdf).
+
+The [theorem guide](THEOREMS.md) links the paper’s results to their
+Lean statements and explains where the proofs differ. The paper cites
+[revision `2de451d`](https://github.com/j49liu/deciding-stability-in-the-plane/tree/2de451deea97ce641a7a49fcf8694a4bf4d680bb).
 
 For smooth inputs in every fixed dimension of at least two, the
 [three classifications](Plane/CubeIndexResult.lean) give Π⁰₃-completeness
