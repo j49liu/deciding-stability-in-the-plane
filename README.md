@@ -50,7 +50,9 @@ equations for arbitrary analytic germs.
   has no other zero nearby. [The sector lemma](Plane/SectorLemma.lean)
   constructs the complementary sectors and characterizes instability
   by an orbit in a sector or on an invariant boundary. [An example](Plane/SectorExample.lean)
-  shows why boundary orbits matter.
+  shows why boundary orbits matter. [The test in the original field](Plane/SectorField.lean)
+  uses outgoing characteristics and a tangency and radial sign condition
+  on accumulating equilibria.
 * [The prediction theorem](Plane/Changes.lean) gives Taylor programs for
   polynomial fields whose stability admits convergent computable
   predictions with no computable bound on the number of revisions.

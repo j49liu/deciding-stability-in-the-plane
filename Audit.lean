@@ -600,6 +600,29 @@ import Plane
 #print axioms Plane.Sector.Reduction.criterion
 #print axioms Plane.Sector.sector_lemma
 
+#print axioms Plane.Sector.outgoing_original
+#print axioms Plane.Sector.interior_original
+#print axioms Plane.Sector.Reduction.original
+#print axioms Plane.Sector.sector_original
+#print axioms Plane.Sector.slide_local
+#print axioms Plane.Sector.slide
+#print axioms Plane.Sector.inward_near
+#print axioms Plane.Sector.branch_radial
+#print axioms Plane.Sector.contact_radial
+#print axioms Plane.Sector.first_radial_sign
+#print axioms Plane.Sector.Preserved.tangent
+#print axioms Plane.Sector.Tangent.limit
+#print axioms Plane.Sector.tangent_radial
+#print axioms Plane.Sector.Fan.sliding
+#print axioms Plane.Sector.Tangent.along
+#print axioms Plane.Sector.Active.tangent
+#print axioms Plane.Sector.Choice.active
+#print axioms Plane.Sector.Choice.sliding
+#print axioms Plane.Sector.Reduction.arm_test
+#print axioms Plane.Sector.Reduction.of_arm_test
+#print axioms Plane.Sector.instability
+#print axioms Plane.Sector.stable
+
 /- Cover private lemmas and auxiliaries as well as the named results. -/
 open Lean in
 set_option maxHeartbeats 0 in

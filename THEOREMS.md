@@ -382,6 +382,24 @@ or on an invariant arm with limiting direction. An orbit approaching
 zero anywhere in the closed sector also suffices. The proof needs
 no effective description of the sectors.
 
+[SectorOriginal](Plane/SectorOriginal.lean) identifies the interior
+case with the search for an outgoing characteristic of the original
+field. [SectorTangent](Plane/SectorTangent.lean) and [SectorSlide](Plane/SectorSlide.lean)
+reduce motion along an arm to tangency and radial sign.
+[SectorField](Plane/SectorField.lean) proves `Sector.instability` for
+every nonisolated analytic equilibrium, including a zero germ.
+Instability is equivalent to an outgoing characteristic or the
+following condition, `Sector.ArmTest`. There are nonzero equilibria
+arbitrarily close to zero at which both properties hold.
+
+1. Every limiting direction of the moving field is tangent to the
+   zero set. In [SectorLimitTest](Plane/SectorLimitTest.lean) this is
+   expressed by testing every local analytic equation of the zero set.
+2. Points with strictly positive radial velocity accumulate there.
+
+This criterion refers only to the given field. It is geometric and
+does not itself supply an algorithm.
+
 **Theorem 8.1, Lemmas 8.2–8.3 and Corollary 8.4.**
 [Incoming](Plane/Incoming.lean) treats an isolated analytic equilibrium
 with a nonconstant incoming semiorbit. In this case LS and LAS
