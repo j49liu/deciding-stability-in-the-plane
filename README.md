@@ -21,6 +21,11 @@ zeros and the analytic finiteness argument in Appendix A remain open here.
 * [Inverse-square interpolation](Plane/PunctureField.lean) gives
   Π⁰₃-complete Lyapunov stability and Σ⁰₃-complete local asymptotic
   stability. The two families have the same Taylor series at zero.
+* [The smooth input algorithms](Plane/ApproxGrid.lean) compute a finite
+  rational table for any mixed derivative on a compact box. The proofs
+  cover [inversion](Plane/ApproxDamp.lean), [the cutoff](Plane/ApproxCutoff.lean),
+  [interpolation](Plane/ApproxInterpolation.lean) and
+  [the focus family](Plane/ApproxFocus.lean).
 * [Real reduction](Plane/FoliateEffective.lean) searches for a depth
   bound for point blow-ups from algebraic Taylor programs. The
   [termination proof](Plane/FoliateReduce.lean) uses axis contacts and

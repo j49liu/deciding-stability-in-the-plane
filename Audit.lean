@@ -487,6 +487,32 @@ import Plane
 
 #print axioms Plane.Chain.gas_no_predictor
 
+#print axioms Plane.Approx.mixed_le
+#print axioms Plane.Approx.stencil_mvt
+#print axioms Plane.Approx.stencil_bound
+#print axioms Plane.Approx.compile
+#print axioms Plane.Approx.uniform
+#print axioms Plane.Approx.tabulate
+#print axioms Plane.Tame.Family.inv
+#print axioms Plane.Approx.Tube.disk
+#print axioms Plane.Approx.cauchy
+#print axioms Plane.Approx.damped
+#print axioms Plane.Approx.pole_uniform
+#print axioms Plane.Pole.field_evaluates
+#print axioms Plane.Approx.exp_bounds
+#print axioms Plane.Return.Focus.field_evaluates
+#print axioms Plane.Return.Focus.field_uniform
+#print axioms Plane.Approx.angular_flat
+#print axioms Plane.Approx.angular_bounds
+#print axioms Plane.Gate.field_evaluates
+#print axioms Plane.Gate.field_uniform
+#print axioms Plane.Approx.profile_growth
+#print axioms Plane.Puncture.taylor_evaluates
+#print axioms Plane.Puncture.flat_evaluates
+#print axioms Plane.Puncture.flat_bounds
+#print axioms Plane.Puncture.field_uniform
+#print axioms Plane.Puncture.neg_field_uniform
+
 /- Cover private lemmas and auxiliaries as well as the named results. -/
 open Lean in
 set_option maxHeartbeats 0 in

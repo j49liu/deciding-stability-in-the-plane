@@ -83,9 +83,28 @@ instances. The unit disk is invariant and absorbing. [Gaussian](Plane/Gaussian.l
 proves flatness by differentiating in inverted coordinates.
 [Tame](Plane/Tame.lean), [Cauchy](Plane/Cauchy.lean) and
 [CauchyCover](Plane/CauchyCover.lean) supply the analytic estimates and the
-passage to every compact set. The bounds apply to these formulas. The
-general claim about extracting all constants algorithmically in Lemma 4.2
-is not formalized.
+passage to every compact set. [Majorant](Plane/Majorant.lean) makes the
+exponent in the analytic estimates uniform over every parameter, radius
+and evaluation point. [ApproxDamp](Plane/ApproxDamp.lean) proves
+`Approx.pole_uniform` for both Cartesian components. The proof fixes
+the exponent for the chosen family before taking the parameter as input.
+It does not compute optimal constants from arbitrary analytic data.
+
+**Computing every mixed derivative.** [Approx](Plane/Approx.lean)
+uses a word of coordinate directions. [ApproxMVT](Plane/ApproxMVT.lean)
+applies the mean value theorem to an entire translated difference.
+[ApproxCompile](Plane/ApproxCompile.lean) converts certified rational
+samples and primitive recursive derivative bounds into a pointwise
+algorithm with explicit error. [ApproxGrid](Plane/ApproxGrid.lean)
+computes a finite table covering the requested closed cube. Every point
+is inside some grid cell, and every cell containing the point supplies
+a valid approximation. Integer cubes suffice for all rational boxes.
+
+[ApproxTube](Plane/ApproxTube.lean) and [ApproxCauchy](Plane/ApproxCauchy.lean)
+bound derivatives by controlling the holomorphic extension on shrinking
+complex balls. The scale includes the parameter and the cube radius.
+The decay estimate absorbs growth in the reciprocal distance to the
+singular set. The values on that set are treated separately.
 
 **Theorem 5.1.** [GateResult](Plane/GateResult.lean) proves
 `Gate.elementary` for the Cartesian fields with the elementary angular
@@ -96,7 +115,12 @@ of rotation. [CutoffDynamics](Plane/CutoffDynamics.lean) proves global
 existence, the sole equilibrium, monotonicity, the first return, and the
 classification of periodic trajectories. At a missing label the quotient
 of the displacement by the squared radial offset has a nonzero limit.
-The proof of multiplicity does not need a cubic remainder estimate.
+[SampleGateChi](Plane/SampleGateChi.lean) encloses the flat cutoff
+even when the sign of the argument is unknown. [ApproxAngular](Plane/ApproxAngular.lean)
+controls the three damping factors on the active set, and
+[ApproxActive](Plane/ApproxActive.lean) proves flatness at every
+inactive point. [ApproxCutoff](Plane/ApproxCutoff.lean) proves
+`Gate.field_uniform` for both signs.
 
 **Lemma 5.2 and Corollary 5.3.** [JetProgram](Plane/JetProgram.lean)
 proves the exact coefficient and tail properties of the entire function
@@ -109,7 +133,11 @@ and equality of all jets with the rotation field. [PunctureOrbit](Plane/Puncture
 and [PunctureReturn](Plane/PunctureReturn.lean) prove monotonicity, the circle
 criterion and the quadratic leading term of the time-2π displacement.
 [PunctureGevrey](Plane/PunctureGevrey.lean) proves the planar Gevrey
-estimates for both signs. [Smooth](Plane/Smooth.lean) retains the
+estimates for both signs. [SamplePuncture](Plane/SamplePuncture.lean)
+computes values by summing exact Taylor coefficients up to a certified
+cutoff. [ApproxProfile](Plane/ApproxProfile.lean) controls growth
+uniformly in the parameter. [ApproxInterpolation](Plane/ApproxInterpolation.lean)
+derives derivative tables for both signs. [Smooth](Plane/Smooth.lean) retains the
 inverse-fourth-power variant.
 
 ## Sections 6 through 8 and Appendix A
@@ -569,10 +597,12 @@ product v(v + ℓ) in place of four squares, with the same target π²(j + 1).
 [FocusAnalytic](Plane/FocusAnalytic.lean) proves that there are finitely
 many periodic orbits. Its proof constructs analytic dependence through
 a full turn, including at inverse squared radius zero, by solving an ODE
-in a space of holomorphic functions. The upper and lower results use
-different representations. The latter proves the explicit formula,
-regularity, and reduction on its index. It does not compile a program
-for uniform approximations of every derivative.
+in a space of holomorphic functions. [SampleFocus](Plane/SampleFocus.lean)
+computes the score arguments exactly on the rational grid and encloses
+the remaining transcendental functions. [ApproxFocus](Plane/ApproxFocus.lean)
+proves `Return.Focus.field_uniform` under the same syntax and positivity
+hypotheses as the reduction. The smooth names include every derivative
+on every compact box.
 
 **Proposition 11.4.** [OscResults](Plane/OscResults.lean) proves
 `Oscillator.oscillator_unconditional` for every prescribed common jet order.
@@ -587,6 +617,7 @@ formulation in the same file.
 Section 7 requires a proof of the sector criterion and the resulting
 LS decision at nonisolated equilibria. The isolation and individual
 graph tests are proved. Appendix A requires the analytic passage models
-and their finiteness theorem. Several conversions to derivative names
-also require verification. The
-unrestricted polynomial GAS problem remains an open question in the manuscript.
+and their finiteness theorem. The smooth examples now have uniform
+derivative tables. The general extraction of analytic constants in
+Lemma 4.2 for arbitrary expressions is separate from these examples.
+The unrestricted polynomial GAS problem remains an open question in the manuscript.
