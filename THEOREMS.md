@@ -326,8 +326,38 @@ and no supplied tail information.
 [IsolatesOracle](Plane/IsolatesOracle.lean) proves that
 the value and bounds interface sufficient for Theorem 2.1 cannot
 semidecide isolation even for quadratic polynomials. The missing decision in
-Theorem 7.1 concerns LS at nonisolated zeros. It requires the sector
-criterion and its implementation on the resolved field.
+Theorem 7.1 concerns LS at nonisolated zeros.
+
+[DivideAnalytic](Plane/DivideAnalytic.lean) differentiates the
+Weierstrass preparation of a pencil of functions in its parameter.
+This gives a division with remainder. [DividePolynomial](Plane/DividePolynomial.lean)
+removes the common parameter power of its coefficients. At each step
+the order on the chosen axis decreases. [DivideFactor](Plane/DivideFactor.lean)
+proves `Divide.primitive` for any nonzero real analytic germ with an
+equilibrium at zero. The scalar factor and the residual field are
+analytic. The residual field has no zeros in a punctured neighborhood.
+This is an existence proof.
+
+[SectorRadial](Plane/SectorRadial.lean) gives radial coordinates on
+a nonconstant analytic half-branch. [SectorClock](Plane/SectorClock.lean)
+changes time on each compact arc. [SectorCompact](Plane/SectorCompact.lean)
+retains approximation by interior arcs when taking limits and translating
+time. [SectorWinding](Plane/SectorWinding.lean) excludes periods by a
+curved slit and extracts a connection. [SectorDirection](Plane/SectorDirection.lean)
+uses two arguments measured relative to that same slit to recover a
+limiting ray.
+
+[SectorCriterion](Plane/SectorCriterion.lean) proves `Sector.unstable_iff`.
+Assume a finite disjoint open cover of the moving points in a disk,
+a positive speed change on each piece, a curved slit outside its closure
+and complete forward flows with reverses. The reverse divided fields
+have isolated equilibria and analytic germs. Instability is equivalent
+to the existence of a nonzero trajectory tending to zero with limiting
+direction and approximable on each finite interval from the sector.
+[SectorCover](Plane/SectorCover.lean) proves this approximation for
+interior orbits and locally invariant boundaries. [SectorExample](Plane/SectorExample.lean)
+proves instability of the vertical shear even though it has no nontrivial
+backward connection.
 
 **Theorem 8.1, Lemmas 8.2–8.3 and Corollary 8.4.**
 [Incoming](Plane/Incoming.lean) treats an isolated analytic equilibrium
@@ -407,9 +437,18 @@ proves that a whole isolated periodic orbit sufficiently near zero yields
 an isolated solution of the system. Finiteness of those isolated solutions
 then gives `NoSmallIsolated`. [PassageSystemPredict](Plane/PassageSystemPredict.lean)
 allows a different auxiliary section from the one the algorithm uses.
-The construction of the analytic corner transitions for arbitrary germs
-and the finiteness theorem for their equations remain unproved here.
-The degree-uniform theorem for polynomials does not supply either step.
+The [Lean 4.35 integration](uniform/Applications.lean) supplies the
+finiteness step for `Plane.Uniform.Coded.Word`. The return agrees near
+zero with a finite circuit of transitions. Each transition graph has
+a local equation coded over the source channels of the upstream proof.
+`LocalCode.of_regular` derives a local graph equivalence from vanishing
+along the continuous graph and a nonzero output partial. Reversed edges
+use the same forward code. After a common restriction, `trim_finite`
+applies the upstream theorem to the full tuple of matching equations.
+`Word.noSmall` excludes small isolated periodic orbits and `germs`
+yields stabilizing LS and LAS predictions from exact coefficients.
+Constructing such a circuit for every monodromic analytic germ remains
+open in this formalization.
 
 **Proposition 8.6.** [RotationExtension](Plane/RotationExtension.lean)
 and [RotationSection](Plane/RotationSection.lean) construct the analytic
@@ -626,9 +665,10 @@ formulation in the same file.
 
 ## What a complete verification would still require
 
-Section 7 requires a proof of the sector criterion and the resulting
-LS decision at nonisolated equilibria. The isolation and individual
-graph tests are proved. Appendix A requires the analytic passage models
-and their finiteness theorem. The four smooth examples have uniform
+Section 7 still needs the construction of the sector data and an
+effective test of the resulting departures at nonisolated equilibria.
+The analytic factorization, the instability test given those data,
+isolation and individual graph tests are proved. Appendix A needs the
+geometric construction of the coded passage equations. The four smooth examples have uniform
 derivative tables, and Lemma 4.2 has explicit constants for arithmetic
 and sine expressions with bounded reciprocals. The unrestricted polynomial GAS problem remains an open question in the manuscript.

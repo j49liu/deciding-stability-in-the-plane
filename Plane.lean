@@ -204,6 +204,11 @@ import Plane.DistanceLower
 import Plane.DistanceOracle
 import Plane.DistanceResult
 import Plane.DistanceUpper
+import Plane.DivideAnalytic
+import Plane.DivideChart
+import Plane.DivideFactor
+import Plane.DividePolynomial
+import Plane.DivideReduce
 import Plane.DoubleExp
 import Plane.Euler
 import Plane.EulerDefs
@@ -657,6 +662,14 @@ import Plane.ScoreSigns
 import Plane.ScoreStrip
 import Plane.ScoreSyntax
 import Plane.Search
+import Plane.SectorClock
+import Plane.SectorCompact
+import Plane.SectorCover
+import Plane.SectorCriterion
+import Plane.SectorDirection
+import Plane.SectorExample
+import Plane.SectorRadial
+import Plane.SectorWinding
 import Plane.Series
 import Plane.SeriesOracle
 import Plane.SeriesOracleBlocks

@@ -6,8 +6,10 @@ The proofs cover the explicit families, many of the upper bounds,
 the polynomial predictors, the two-pole classification for rational
 polynomial fields, and the characteristic decisions
 at isolated analytic equilibria. For finite Noetherian chains the proofs
-also decide isolation and monodromy. Lyapunov stability at nonisolated
-zeros and the analytic finiteness argument in Appendix A remain open here.
+also decide isolation and monodromy. Two steps still need work.
+Section 7 needs an algorithm for Lyapunov stability at nonisolated
+zeros. Appendix A needs the construction of the local transition
+equations for arbitrary analytic germs.
 
 ## Where to start
 
@@ -43,6 +45,12 @@ zeros and the analytic finiteness argument in Appendix A remain open here.
   certificate of isolation or a curve of common zeros. [The LAS
   decision](Plane/MarkAttraction.lean) then covers every nonmonodromic
   input, including a nonisolated equilibrium.
+* [Analytic division](Plane/DivideFactor.lean) removes a scalar factor
+  from any nonzero analytic planar field germ. The residual field
+  has no other zero nearby. [The sector criterion](Plane/SectorCriterion.lean)
+  characterizes instability by a limiting orbit of a divided field,
+  given the sector data. [An example](Plane/SectorExample.lean)
+  shows why the limiting orbit can lie on a stationary curve.
 * [The prediction theorem](Plane/Changes.lean) gives Taylor programs for
   polynomial fields whose stability admits convergent computable
   predictions with no computable bound on the number of revisions.
@@ -151,5 +159,8 @@ The second build is substantial. It compiles over 3,000 upstream modules.
 With an existing Git checkout containing the pinned revision, pass
 `--source /path/to/hilbert-16-uniform`. Use `--cached` to skip the Mathlib
 cache download if the staging project already has its dependencies.
-The polynomial bound applies to polynomial germs. The passage equations
-for arbitrary analytic germs require a separate finiteness theorem.
+The same build also verifies a local finiteness argument for analytic
+return maps that factor into a finite sequence of transitions with
+coded graph equations. See `Plane.Uniform.Coded.Word` for the required
+representation and `Plane.Uniform.Coded.germs` for the resulting
+predictions from exact Taylor coefficients.

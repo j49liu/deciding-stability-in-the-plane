@@ -531,6 +531,36 @@ import Plane
 #print axioms Plane.Resolve.Arm.exists_certificate
 #print axioms Plane.Resolve.Arm.effective
 
+#print axioms Plane.Sector.reverse_clock
+#print axioms Plane.Sector.reverse_segment
+#print axioms Plane.Sector.segment_iff
+#print axioms Plane.Sector.Accessible.shift
+#print axioms Plane.Sector.Accessible.cluster
+#print axioms Plane.Sector.Reaches.trapped
+#print axioms Plane.Sector.arc_cover
+#print axioms Plane.Sector.InvariantBoundary.approximable
+#print axioms Plane.Sector.Accessible.of_local_invariance
+#print axioms Plane.Sector.moving_angle_deriv
+#print axioms Plane.Sector.direction
+#print axioms Plane.Sector.Side.no_period
+#print axioms Plane.Sector.Side.connection
+#print axioms Plane.Sector.Side.tail
+#print axioms Plane.Sector.Piece.unstable
+#print axioms Plane.Sector.unstable_iff
+#print axioms Plane.Sector.Example.no_connection
+#print axioms Plane.Sector.Example.axis
+#print axioms Plane.Sector.Example.segment
+#print axioms Plane.Sector.Example.unstable_field
+#print axioms Plane.Sector.radial
+#print axioms Plane.Sector.Radial.eventually_iff
+
+#print axioms Plane.Divide.analytic
+#print axioms Plane.Divide.polynomial
+#print axioms Plane.Divide.Factored.step
+#print axioms Plane.Divide.line
+#print axioms Plane.Divide.regular_factor
+#print axioms Plane.Divide.primitive
+
 /- Cover private lemmas and auxiliaries as well as the named results. -/
 open Lean in
 set_option maxHeartbeats 0 in
