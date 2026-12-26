@@ -15,7 +15,7 @@ open scoped ComplexConjugate
 
 variable {γ : ℝ → ℂ} {g : ℂ → ℝ} {R : ℝ}
 
-private theorem invariant (hR : 0 < R) (ha : AnalyticAt ℝ g 0) (hc : Continuous γ)
+theorem invariant (hR : 0 < R) (ha : AnalyticAt ℝ g 0) (hc : Continuous γ)
     (hn : ∀ t, γ t ≠ 0) (ht : Tendsto γ atTop (𝓝 0))
     (hd : ∀ t, ‖γ t‖ < R → HasDerivAt (fun s => (γ s).im) (g (γ t)) t)
     (hz : ∀ᶠ r : ℝ in 𝓝 0, g r = 0)
@@ -50,7 +50,7 @@ private theorem invariant (hR : 0 < R) (ha : AnalyticAt ℝ g 0) (hc : Continuou
 
 variable {α β : ℝ → ℂ} {b : ℝ}
 
-private theorem orient_pos (hb : b ≤ R) (h : ∀ r ∈ Ioo 0 b, 0 < g r)
+theorem orient_pos (hb : b ≤ R) (h : ∀ r ∈ Ioo 0 b, 0 < g r)
     (hd : ∀ t, ‖α t‖ < R → HasDerivAt (fun s => (α s).im) (g (α t)) t) : Oriented α b := by
   intro t him hre
   have he : ((α t).re:ℂ) = α t := Complex.ext rfl (by simp [him])
@@ -59,7 +59,7 @@ private theorem orient_pos (hb : b ≤ R) (h : ∀ r ∈ Ioo 0 b, 0 < g r)
     exact hre.2.trans_le hb
   exact transverse (hd t hr) him (by simpa only [he] using h _ hre)
 
-private theorem orient_neg (hb : b ≤ R) (h : ∀ r ∈ Ioo 0 b, g r < 0)
+theorem orient_neg (hb : b ≤ R) (h : ∀ r ∈ Ioo 0 b, g r < 0)
     (hd : ∀ t, ‖α t‖ < R → HasDerivAt (fun s => (α s).im) (g (α t)) t) :
     Oriented (fun t => conj (α t)) b := by
   intro t him hre

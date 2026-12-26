@@ -1,20 +1,34 @@
 # Deciding stability in the plane
 
 Lean 4 companion to Jun Liu’s manuscript *Deciding stability in the plane*.
-The [theorem guide](THEOREMS.md) tracks the paper section by section.
-The formalization proves the stability classifications for the explicit
-families and the rational two-pole classification. At nonmonodromic
-equilibria of finite Noetherian chains and rational polynomials, both
-local stability questions are decidable. For convergent Taylor programs
-with exact algebraic coefficients, one primitive recursive procedure
-predicts both answers. Each answer eventually stabilizes. The predictor
-requires neither an isolation promise nor a convergence radius.
+The [theorem guide](THEOREMS.md) follows the 50-page manuscript at
+revision `f439418`. It links each result to its formal statement and
+records where the proofs use a different argument.
 
-The joint analytic result is [`Plane.Uniform.analytic`](uniform/Analytic.lean).
-It uses the Lean 4.35 build. The main build alone states local
-nonaccumulation as a hypothesis in the predictions. The second build
-proves it using the real resolution and passage constructions here
-and the upstream finiteness theorem.
+For smooth inputs in every fixed dimension of at least two, the
+[three classifications](Plane/CubeIndexResult.lean) give Π⁰₃-completeness
+for Lyapunov stability, Σ⁰₃-completeness for local asymptotic stability
+and Π⁰₂-completeness for global asymptotic stability. The
+[restricted classes](Plane/CubeIndexPromises.lean) retain these bounds.
+For global stability the proofs also cover [integer-and-sine formulas](Plane/CubeSine.lean)
+and [exact Taylor programs with tail bounds](Plane/CubeTaylorUpper.lean).
+
+In the plane, both local questions are decidable at nonmonodromic
+equilibria of finite Noetherian chains and rational polynomials.
+For convergent Taylor programs with exact algebraic coefficients,
+one primitive recursive procedure predicts both answers. Each answer
+eventually stabilizes. The predictor requires neither an isolation
+promise nor a convergence radius.
+
+The two builds below work together. Lean 4.34 checks the companion,
+including the predictions conditional on local nonaccumulation.
+Lean 4.35 checks the upstream proof, proves nonaccumulation and
+discharges the hypotheses. The combined statements include
+[`Uniform.analytic`](uniform/Analytic.lean) for analytic germs,
+[`Uniform.taylor_degrees`](uniform/TaylorDegrees.lean) for the five
+classifications on one rational Taylor decoder and
+[`Uniform.nested_all`](uniform/Revision.lean) for the revision bound
+on all fixed-degree polynomial tables.
 
 ## Where to start
 
@@ -22,9 +36,14 @@ and the upstream finiteness theorem.
   integer-and-sine family. Each designated disk lies entirely in the basin
   or consists entirely of escaping points. Global asymptotic stability
   is Π⁰₂-complete on the family.
+* [The fixed field](Plane/EuclidResult.lean) realizes c.e.-complete
+  basin membership along an integer ray. The proof also computes the
+  degrees of Euclidean distance to the basin, its complement and its boundary.
 * [Inversion](Plane/PoleGevrey.lean) gives globally Lipschitz fields
   in every Gevrey class of order greater than one. Every trajectory tends
   to zero. Deciding Lyapunov stability is still Π⁰₂-complete.
+  [The dilation argument](Plane/ZoomResult.lean) preserves the inward
+  estimate with one Lipschitz constant for the whole family.
 * [Inverse-square interpolation](Plane/PunctureField.lean) gives
   Π⁰₃-complete Lyapunov stability and Σ⁰₃-complete local asymptotic
   stability. The two families have the same Taylor series at zero.
@@ -33,11 +52,12 @@ and the upstream finiteness theorem.
   cover [inversion](Plane/ApproxDamp.lean), [the cutoff](Plane/ApproxCutoff.lean),
   [interpolation](Plane/ApproxInterpolation.lean) and
   [the focus family](Plane/ApproxFocus.lean).
-* [Real reduction](Plane/FoliateEffective.lean) searches for a depth
-  bound for point blow-ups from algebraic Taylor programs. The
-  [termination proof](Plane/FoliateReduce.lean) uses axis contacts and
-  a real growth inequality. [Resolution of zeros](Plane/ResolveArms.lean)
-  also treats convergent pairs with nonisolated zeros.
+* [Real reduction](Plane/AdaptPlanResult.lean) computes a finite
+  certificate of the blow-ups from algebraic Taylor programs.
+  [The certificate](Plane/AdaptPlan.lean) records the charts, the
+  exceptional directions and the checks on the incident branches.
+  [Resolution of zeros](Plane/ResolveArms.lean) also treats
+  convergent pairs with nonisolated zeros.
 * [The characteristic tests](Plane/FoliateCharacteristic.lean) decide
   whether an isolated zero admits an incoming or outgoing characteristic
   arc. No convergence radius is required. [The stability decisions](Plane/FoliateStability.lean)
@@ -72,10 +92,13 @@ and the upstream finiteness theorem.
 * [The revision lower bound](Plane/Changes.lean) gives Taylor programs for
   polynomial fields whose stability admits convergent computable
   predictions with no computable bound on the number of revisions.
-* [The focal computation](Plane/FocalFinite.lean) decides the center,
-  LS and LAS questions at each fixed degree with linear part J.
-  [Exact algebraic arithmetic](Plane/FocalAlgebraic.lean) implements
-  the coefficient tests.
+* [The local reductions](Plane/LocalQueryChain.lean) reduce each
+  stability question to one query about the other on finite chains.
+  With linear part J, [the focal computation](Plane/ReflectResult.lean)
+  semidecides instability and local asymptotic stability from Taylor
+  coefficients alone. [The center reductions](Plane/ReflectFinite.lean)
+  work on chain codes and rational polynomials. At each fixed degree
+  [the finite cutoff](Plane/FocalFinite.lean) gives decisions for all three.
 * [The isolation test](Plane/GermIsolation.lean) semidecides isolation
   of an analytic zero from exact algebraic Taylor coefficients alone.
 * [The first-return search](Plane/GermClassification.lean) starts from
@@ -86,13 +109,22 @@ and the upstream finiteness theorem.
   number of revisions at fixed degree for LS and LAS at isolated zeros.
   The joint bound covers every table. One predictor works
   across all degrees on polynomial germs given by Taylor coefficients
-  alone, including at nonisolated equilibria.
+  alone, including at nonisolated equilibria. [The nesting proof](Plane/Nested.lean)
+  bounds revisions by counting only cycles with a change of return sign.
 * [The cycle search](Plane/ProbeUpper.lean) obtains the hyperbolic-cycle
   bounds from rational evaluations and bounds on compact boxes.
+  [The circle construction](Plane/CrossDataResults.lean) and
+  [the joint family](Plane/JointDataResult.lean) supply the effective
+  fields for the lower bounds.
 * [The two-pole proof](Plane/PoleRays.lean) gives the geometric
   alternative and the entry test for maximal polynomial flows.
   [The rational implementation](Plane/PoleDecision.lean) decides class
   membership and decides GAS under the promise of no periodic orbit.
+  [The return test](Plane/PoleProbe.lean) enumerates certificates
+  against GAS for polynomial inputs of arbitrary degree.
+* [The sphere decision](Plane/Sphere.lean) uses analytic germs at two
+  prescribed poles of a smooth flow with no periodic orbit. A flat
+  north pole admits a [different classification](THEOREMS.md#sections-9-and-10).
 * [The oscillator](Plane/OscResults.lean) realizes Π⁰₂-complete global
   asymptotic stability with negative divergence and prescribed common
   finite Taylor data.
